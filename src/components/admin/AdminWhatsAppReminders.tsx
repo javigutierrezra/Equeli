@@ -30,7 +30,7 @@ export const AdminWhatsAppReminders: React.FC = () => {
   const [customizedMessages, setCustomizedMessages] = useState<Record<string, string>>({});
   const [feedbackMsg, setFeedbackMsg] = useState<string>('');
 
-  const symbol = clubSettings.rules?.currencySymbol || '€';
+  const symbol = clubSettings.rules?.currencySymbol || '$';
   const bankInstructions = clubSettings.rules?.bankPaymentInstructions || 'Transferencia a la cuenta del club';
 
   // Compute debtors for this period

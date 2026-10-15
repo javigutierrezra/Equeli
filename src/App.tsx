@@ -13,6 +13,7 @@ import { AdminTeachers } from './components/admin/AdminTeachers';
 import { AdminLessons } from './components/admin/AdminLessons';
 import { AdminPayments } from './components/admin/AdminPayments';
 import { AdminWhatsAppReminders } from './components/admin/AdminWhatsAppReminders';
+import { AdminReports } from './components/admin/AdminReports';
 import { AdminSettings } from './components/admin/AdminSettings';
 
 // Teacher views
@@ -21,6 +22,9 @@ import { TeacherCalendar } from './components/teacher/TeacherCalendar';
 import { TeacherLessons } from './components/teacher/TeacherLessons';
 import { TeacherStudents } from './components/teacher/TeacherStudents';
 import { TeacherHorses } from './components/teacher/TeacherHorses';
+
+// Student views
+import { StudentPortalView } from './components/student/StudentPortalView';
 
 // Modals
 import { NewHorseModal } from './components/modals/NewHorseModal';
@@ -57,7 +61,7 @@ const MainNavigator: React.FC = () => {
     );
   }
 
-  // 3. SaaS Application View (Admin or Teacher Portal)
+  // 3. SaaS Application View (Admin, Teacher or Student Portal)
   return (
     <>
       <AppLayout>
@@ -69,10 +73,11 @@ const MainNavigator: React.FC = () => {
             {activeAdminTab === 'teachers' && <AdminTeachers onOpenNewTeacher={() => setIsNewTeacherModalOpen(true)} />}
             {activeAdminTab === 'lessons' && <AdminLessons onOpenNewLesson={() => setIsNewLessonModalOpen(true)} />}
             {activeAdminTab === 'payments' && <AdminPayments onOpenNewPayment={() => setIsNewPaymentModalOpen(true)} />}
+            {activeAdminTab === 'reports' && <AdminReports />}
             {activeAdminTab === 'whatsapp' && <AdminWhatsAppReminders />}
             {activeAdminTab === 'settings' && <AdminSettings />}
             {/* Fallback if an obsolete tab name was selected */}
-            {!['dashboard', 'horses', 'students', 'teachers', 'lessons', 'payments', 'whatsapp', 'settings'].includes(activeAdminTab) && (
+            {!['dashboard', 'horses', 'students', 'teachers', 'lessons', 'payments', 'reports', 'whatsapp', 'settings'].includes(activeAdminTab) && (
               <AdminDashboard />
             )}
           </ErrorBoundary>
@@ -89,6 +94,12 @@ const MainNavigator: React.FC = () => {
             {!['dashboard', 'calendar', 'lessons', 'students', 'horses'].includes(activeTeacherTab) && (
               <TeacherDashboard />
             )}
+          </ErrorBoundary>
+        )}
+
+        {userRole === 'student' && (
+          <ErrorBoundary fallbackTitle="Detalle al cargar el portal del jinete">
+            <StudentPortalView />
           </ErrorBoundary>
         )}
       </AppLayout>

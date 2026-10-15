@@ -8,13 +8,13 @@ interface NewPaymentModalProps {
 }
 
 export const NewPaymentModal: React.FC<NewPaymentModalProps> = ({ isOpen, onClose }) => {
-  const { addInvoice, students, horses } = useEqueli();
+  const { addInvoice, students, horses, clubSettings } = useEqueli();
 
   const [concept, setConcept] = useState('Cuota Mensual Equitación');
   const [recipientName, setRecipientName] = useState('');
   const [recipientEmail, setRecipientEmail] = useState('');
   const [category, setCategory] = useState<'Clases Equitación' | 'Pensión de Box' | 'Herrador / Veterinario' | 'Servicios Extra'>('Clases Equitación');
-  const [amount, setAmount] = useState(180);
+  const [amount, setAmount] = useState(25000);
   const [status, setStatus] = useState<'Pagado' | 'Pendiente'>('Pendiente');
   const [paymentMethod, setPaymentMethod] = useState('Transferencia Bancaria');
 
@@ -150,10 +150,10 @@ export const NewPaymentModal: React.FC<NewPaymentModalProps> = ({ isOpen, onClos
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-[#2c1a0e] mb-1">Importe Total (€)</label>
+              <label className="block text-xs font-bold text-[#2c1a0e] mb-1">Importe Total ({clubSettings.rules?.currencySymbol || '$'})</label>
               <input
                 type="number"
-                min={1}
+                min={100}
                 value={amount}
                 onChange={e => setAmount(Number(e.target.value))}
                 className="w-full bg-[#faf7f2] border border-[#e6ddd2] rounded-xl px-3 py-2 text-sm text-[#2c1a0e] focus:outline-none focus:border-[#1e5631]"
@@ -195,9 +195,9 @@ export const NewPaymentModal: React.FC<NewPaymentModalProps> = ({ isOpen, onClos
                   className="w-full bg-[#faf7f2] border border-[#e6ddd2] rounded-xl px-3 py-2 text-sm text-[#2c1a0e] focus:outline-none focus:border-[#1e5631]"
                 >
                   <option value="Transferencia Bancaria">Transferencia Bancaria</option>
-                  <option value="Tarjeta de Crédito / Débito">Tarjeta de Crédito / Débito</option>
+                  <option value="Webpay / Débito / Tarjeta">Webpay / Débito / Tarjeta</option>
                   <option value="Efectivo">Efectivo en Recepción</option>
-                  <option value="Bizum / Pasarela Online">Bizum / Pasarela Online</option>
+                  <option value="Cheque">Cheque</option>
                 </select>
               </div>
             )}

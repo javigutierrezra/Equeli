@@ -13,7 +13,7 @@ export const AdminPayments: React.FC<AdminPaymentsProps> = ({ onOpenNewPayment }
   const [payingInvoiceId, setPayingInvoiceId] = useState<string | null>(null);
   const [paymentMethod, setPaymentMethod] = useState('Transferencia Bancaria');
 
-  const symbol = clubSettings.rules?.currencySymbol || '€';
+  const symbol = clubSettings.rules?.currencySymbol || '$';
 
   const filteredInvoices = invoices.filter(inv => {
     if (statusFilter !== 'all' && inv.status !== statusFilter) return false;

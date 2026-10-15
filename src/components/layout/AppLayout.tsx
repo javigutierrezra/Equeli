@@ -12,7 +12,10 @@ import {
   MessageSquare,
   Clock,
   Menu,
-  X
+  X,
+  BarChart3,
+  User,
+  Ticket
 } from 'lucide-react';
 
 interface AppLayoutProps {
@@ -31,6 +34,8 @@ export const AppLayout: React.FC<AppLayoutProps> = ({ children }) => {
     resetDemoData,
     clubSettings,
     activeTeacher,
+    activeStudent,
+    teachers,
     horses,
     students,
     invoices
@@ -83,31 +88,70 @@ export const AppLayout: React.FC<AppLayoutProps> = ({ children }) => {
       </div>
 
       {/* User Profile & Role Switcher */}
-      <div className="p-4 border-b border-[#e8ded3] space-y-2">
+      <div className="p-4 border-b border-[#e8ded3] space-y-2.5">
         <div className="flex items-center justify-between">
-          <span className="text-[10px] font-bold text-[#8a6e57] uppercase tracking-wider">Rol Activo:</span>
+          <span className="text-[10px] font-bold text-[#8a6e57] uppercase tracking-wider">Perfil Activo:</span>
+        </div>
+
+        {/* 3-Way Role Selector */}
+        <div className="grid grid-cols-3 gap-1 bg-[#ede5d8]/60 p-1 rounded-xl text-[10px] font-bold">
           <button
-            onClick={() => setUserRole(userRole === 'admin' ? 'teacher' : 'admin')}
-            className="text-[10px] font-bold text-[#1e5631] hover:underline flex items-center space-x-1 py-1 px-1.5 rounded"
-            title="Cambiar entre Administrador y Profesor"
+            onClick={() => setUserRole('admin')}
+            className={`py-1.5 px-1 rounded-lg text-center transition ${
+              userRole === 'admin'
+                ? 'bg-[#1e5631] text-white shadow-xs font-black'
+                : 'text-[#5a3e2b] hover:text-[#2c1a0e] hover:bg-white/60'
+            }`}
           >
-            <ArrowRightLeft className="w-3 h-3" />
-            <span>Cambiar rol</span>
+            👑 Admin
+          </button>
+          <button
+            onClick={() => setUserRole('teacher')}
+            className={`py-1.5 px-1 rounded-lg text-center transition ${
+              userRole === 'teacher'
+                ? 'bg-[#54331c] text-white shadow-xs font-black'
+                : 'text-[#5a3e2b] hover:text-[#2c1a0e] hover:bg-white/60'
+            }`}
+          >
+            🎓 Profe
+          </button>
+          <button
+            onClick={() => setUserRole('student')}
+            className={`py-1.5 px-1 rounded-lg text-center transition ${
+              userRole === 'student'
+                ? 'bg-[#0369a1] text-white shadow-xs font-black'
+                : 'text-[#5a3e2b] hover:text-[#2c1a0e] hover:bg-white/60'
+            }`}
+          >
+            🏇 Alumno
           </button>
         </div>
 
+        {/* Profile Card */}
         <div className={`p-2.5 rounded-2xl border flex items-center space-x-2.5 ${
           userRole === 'admin'
             ? 'bg-[#e8f5e9] border-[#c8e6c9] text-[#1e5631]'
-            : 'bg-[#ede3d5] border-[#d8c7b3] text-[#54331c]'
+            : userRole === 'teacher'
+            ? 'bg-[#ede3d5] border-[#d8c7b3] text-[#54331c]'
+            : 'bg-[#e0f2fe] border-[#bae6fd] text-[#0369a1]'
         }`}>
-          <span className="text-lg">{userRole === 'admin' ? '👑' : '🎓'}</span>
+          <span className="text-lg">
+            {userRole === 'admin' ? '👑' : userRole === 'teacher' ? '🎓' : '🏇'}
+          </span>
           <div className="min-w-0">
             <span className="text-xs font-black block text-[#2c1a0e] truncate">
-              {userRole === 'admin' ? 'Administrador Club' : (activeTeacher?.name || 'Profesor')}
+              {userRole === 'admin'
+                ? 'Administrador Club'
+                : userRole === 'teacher'
+                ? (activeTeacher?.name || 'Profesor')
+                : (activeStudent?.name || 'Alumno / Jinete')}
             </span>
             <span className="text-[10px] text-[#5a3e2b] block truncate">
-              {userRole === 'admin' ? 'Dirección & Finanzas' : (activeTeacher?.specialty || 'Instructor')}
+              {userRole === 'admin'
+                ? 'Dirección & Finanzas'
+                : userRole === 'teacher'
+                ? (activeTeacher?.specialty || 'Instructor')
+                : `Nivel ${activeStudent?.level || 'Iniciación'} · ${teachers.find(t => t.id === activeStudent?.assignedTeacherId)?.name || 'Instructor'}`}
             </span>
           </div>
         </div>
@@ -204,6 +248,18 @@ export const AppLayout: React.FC<AppLayoutProps> = ({ children }) => {
             </button>
 
             <button
+              onClick={() => handleAdminNav('reports')}
+              className={`w-full min-h-[44px] flex items-center space-x-3 px-3.5 py-2.5 rounded-xl transition ${
+                activeAdminTab === 'reports'
+                  ? 'bg-[#1e5631] text-white shadow-sm font-black'
+                  : 'text-[#5a3e2b] hover:text-[#2c1a0e] hover:bg-[#ede5d8]/70'
+              }`}
+            >
+              <BarChart3 className="w-4 h-4 shrink-0" />
+              <span>Informes & Métricas</span>
+            </button>
+
+            <button
               onClick={() => handleAdminNav('whatsapp')}
               className={`w-full min-h-[44px] flex items-center justify-between px-3.5 py-2.5 rounded-xl transition ${
                 activeAdminTab === 'whatsapp'
@@ -234,7 +290,7 @@ export const AppLayout: React.FC<AppLayoutProps> = ({ children }) => {
               <span>Configuración Club</span>
             </button>
           </>
-        ) : (
+        ) : userRole === 'teacher' ? (
           /* Teacher Navigation */
           <>
             <button
@@ -297,6 +353,42 @@ export const AppLayout: React.FC<AppLayoutProps> = ({ children }) => {
               <span>Caballos de Tanda</span>
             </button>
           </>
+        ) : (
+          /* Student / Rider Navigation */
+          <div className="space-y-3 pt-1">
+            <div className="p-3.5 bg-[#e0f2fe]/70 border border-[#bae6fd] rounded-2xl text-xs space-y-2.5 shadow-2xs">
+              <div className="flex items-center space-x-2 text-[#0369a1] font-black">
+                <Ticket className="w-4 h-4" />
+                <span>Bono de Clases</span>
+              </div>
+              <div className="flex justify-between items-center text-[#0c4a6e]">
+                <span>Clases Disponibles:</span>
+                <span className="text-sm font-black bg-white px-2 py-0.5 rounded-lg border border-[#bae6fd]">
+                  {activeStudent?.sessionBalance || 0}
+                </span>
+              </div>
+              <div className="flex justify-between items-center text-[11px] text-[#0c4a6e]">
+                <span>Estado Financiero:</span>
+                <span className={`font-black px-2 py-0.5 rounded text-[10px] ${
+                  (activeStudent?.financialBalanceDue || 0) === 0
+                    ? 'bg-emerald-100 text-emerald-800'
+                    : 'bg-amber-100 text-amber-800'
+                }`}>
+                  {(activeStudent?.financialBalanceDue || 0) === 0 ? 'Al día' : `Deuda: ${symbol}${activeStudent?.financialBalanceDue}`}
+                </span>
+              </div>
+            </div>
+
+            <div className="p-3 bg-white border border-[#e8ded3] rounded-2xl text-xs space-y-1">
+              <span className="text-[10px] font-bold text-[#8a6e57] uppercase tracking-wider block">Profesor Guía:</span>
+              <span className="font-extrabold text-[#2c1a0e] block">{teachers.find(t => t.id === activeStudent?.assignedTeacherId)?.name || 'Instructor'}</span>
+              <span className="text-[11px] text-[#7a5c43] block">Plan: {activeStudent?.activePlan || 'Plan Semanal'}</span>
+            </div>
+
+            <div className="p-3 bg-[#fbf9f4] border border-[#e8ded3] rounded-xl text-[11px] text-[#6b4e38] leading-relaxed">
+              🏇 Este portal permite al alumno o apoderado verificar asistencia, saldo de bono y clases futuras de forma transparente.
+            </div>
+          </div>
         )}
       </nav>
 
@@ -368,21 +460,54 @@ export const AppLayout: React.FC<AppLayoutProps> = ({ children }) => {
             <span className={`text-[11px] sm:text-xs font-extrabold px-2.5 sm:px-3 py-1 rounded-xl border truncate max-w-[190px] sm:max-w-none ${
               userRole === 'admin'
                 ? 'bg-[#e8f5e9] border-[#c8e6c9] text-[#1e5631]'
-                : 'bg-[#ede3d5] border-[#d8c7b3] text-[#54331c]'
+                : userRole === 'teacher'
+                ? 'bg-[#ede3d5] border-[#d8c7b3] text-[#54331c]'
+                : 'bg-[#e0f2fe] border-[#bae6fd] text-[#0369a1]'
             }`}>
-              {userRole === 'admin' ? '👑 Admin' : `🎓 Prof. ${activeTeacher?.name || 'Profesor'}`}
+              {userRole === 'admin'
+                ? '👑 Administrador'
+                : userRole === 'teacher'
+                ? `🎓 Prof. ${activeTeacher?.name || 'Profesor'}`
+                : `🏇 Jinete: ${activeStudent?.name || 'Alumno'}`}
             </span>
           </div>
 
-          <div className="flex items-center space-x-2 sm:space-x-3">
-            <button
-              onClick={() => setUserRole(userRole === 'admin' ? 'teacher' : 'admin')}
-              className="px-3 py-1.5 rounded-xl bg-[#ede3d5] hover:bg-[#e0d2c1] text-[11px] sm:text-xs font-black text-[#2c1a0e] border border-[#d8c7b3] transition flex items-center space-x-1.5 shadow-2xs"
-            >
-              <ArrowRightLeft className="w-3.5 h-3.5 text-[#54331c]" />
-              <span className="hidden sm:inline">Cambiar a {userRole === 'admin' ? 'Profesor' : 'Administrador'}</span>
-              <span className="sm:hidden">{userRole === 'admin' ? 'Prof' : 'Admin'}</span>
-            </button>
+          <div className="flex items-center space-x-1.5 sm:space-x-2">
+            <div className="flex items-center bg-[#ede3d5]/70 p-1 rounded-xl border border-[#d8c7b3] text-[11px]">
+              <button
+                onClick={() => setUserRole('admin')}
+                className={`px-2.5 py-1 rounded-lg font-black transition ${
+                  userRole === 'admin'
+                    ? 'bg-[#1e5631] text-white shadow-2xs'
+                    : 'text-[#54331c] hover:bg-white/60'
+                }`}
+                title="Cambiar a Administrador"
+              >
+                👑 <span className="hidden sm:inline">Admin</span>
+              </button>
+              <button
+                onClick={() => setUserRole('teacher')}
+                className={`px-2.5 py-1 rounded-lg font-black transition ${
+                  userRole === 'teacher'
+                    ? 'bg-[#54331c] text-white shadow-2xs'
+                    : 'text-[#54331c] hover:bg-white/60'
+                }`}
+                title="Cambiar a Profesor"
+              >
+                🎓 <span className="hidden sm:inline">Profesor</span>
+              </button>
+              <button
+                onClick={() => setUserRole('student')}
+                className={`px-2.5 py-1 rounded-lg font-black transition ${
+                  userRole === 'student'
+                    ? 'bg-[#0369a1] text-white shadow-2xs'
+                    : 'text-[#54331c] hover:bg-white/60'
+                }`}
+                title="Cambiar a Alumno / Jinete"
+              >
+                🏇 <span className="hidden sm:inline">Alumno</span>
+              </button>
+            </div>
           </div>
         </header>
 

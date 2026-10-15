@@ -31,7 +31,7 @@ import {
 
 export type MainView = 'landing' | 'login' | 'app';
 export type PublicPage = 'inicio' | 'centro-ecuestre' | 'funcionalidades' | 'beneficios' | 'planes' | 'faq' | 'contacto';
-export type AdminTab = 'dashboard' | 'horses' | 'students' | 'teachers' | 'lessons' | 'payments' | 'whatsapp' | 'settings';
+export type AdminTab = 'dashboard' | 'horses' | 'students' | 'teachers' | 'lessons' | 'payments' | 'reports' | 'whatsapp' | 'settings';
 export type TeacherTab = 'dashboard' | 'calendar' | 'lessons' | 'students' | 'horses';
 
 export interface TimeSlotOption {
@@ -133,6 +133,9 @@ interface EqueliContextType {
   setActiveTeacherTab: (tab: TeacherTab) => void;
   activeTeacher: Teacher;
   setActiveTeacher: (teacher: Teacher) => void;
+  activeStudent: Student;
+  setActiveStudent: (student: Student) => void;
+  formatMoney: (amount: number) => string;
 
   // Domain data
   horses: Horse[];
@@ -483,6 +486,16 @@ export const EqueliProvider: React.FC<{ children: React.ReactNode }> = ({ childr
     return teachers[0] || INITIAL_TEACHERS[0];
   });
 
+  const [activeStudent, setActiveStudent] = useState<Student>(() => {
+    return students[0] || INITIAL_STUDENTS[0];
+  });
+
+  const formatMoney = (amount: number): string => {
+    const symbol = clubSettings.rules?.currencySymbol || '$';
+    const num = isNaN(Number(amount)) ? 0 : Number(amount);
+    return `${symbol}${Math.round(num).toLocaleString('es-CL')}`;
+  };
+
   // Sync state to localStorage
   useEffect(() => { localStorage.setItem('equeli_view', currentView); }, [currentView]);
   useEffect(() => { localStorage.setItem('equeli_role', userRole); }, [userRole]);
@@ -497,12 +510,16 @@ export const EqueliProvider: React.FC<{ children: React.ReactNode }> = ({ childr
   useEffect(() => { localStorage.setItem('equeli_settings', JSON.stringify(clubSettings)); }, [clubSettings]);
   useEffect(() => { localStorage.setItem('equeli_contacts', JSON.stringify(contactMessages)); }, [contactMessages]);
 
-  const loginAs = (role: UserRole, teacherId?: string) => {
+  const loginAs = (role: UserRole, targetId?: string) => {
     setUserRole(role);
     if (role === 'teacher') {
-      const targetId = teacherId || (teachers[0] ? teachers[0].id : INITIAL_TEACHERS[0].id);
-      const found = teachers.find(t => t.id === targetId) || teachers[0] || INITIAL_TEACHERS[0];
+      const targetTeacherId = targetId || (teachers[0] ? teachers[0].id : INITIAL_TEACHERS[0].id);
+      const found = teachers.find(t => t.id === targetTeacherId) || teachers[0] || INITIAL_TEACHERS[0];
       setActiveTeacher(found);
+    } else if (role === 'student') {
+      const targetStudentId = targetId || (students[0] ? students[0].id : INITIAL_STUDENTS[0].id);
+      const found = students.find(s => s.id === targetStudentId) || students[0] || INITIAL_STUDENTS[0];
+      setActiveStudent(found);
     }
     setCurrentView('app');
   };
@@ -1702,6 +1719,9 @@ export const EqueliProvider: React.FC<{ children: React.ReactNode }> = ({ childr
         setActiveTeacherTab,
         activeTeacher,
         setActiveTeacher,
+        activeStudent,
+        setActiveStudent,
+        formatMoney,
         // Planes y capacidad comercial
         activeStudentsCount,
         inactiveStudentsCount,

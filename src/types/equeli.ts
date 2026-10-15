@@ -1,4 +1,4 @@
-export type UserRole = 'admin' | 'teacher';
+export type UserRole = 'admin' | 'teacher' | 'student';
 
 export type Discipline = 'Salto' | 'Doma Clásica' | 'Iniciación' | 'Polo' | 'Volteo' | 'Paseo';
 
