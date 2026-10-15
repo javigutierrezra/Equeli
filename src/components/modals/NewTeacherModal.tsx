@@ -15,7 +15,7 @@ export const NewTeacherModal: React.FC<NewTeacherModalProps> = ({ isOpen, onClos
   const [phone, setPhone] = useState('');
   const [email, setEmail] = useState('');
   const [weeklyHours, setWeeklyHours] = useState(25);
-  const [selectedArenas, setSelectedArenas] = useState<string[]>([clubSettings.arenasAvailable[0] || 'Pista de Salto Principal']);
+  const [selectedArenas, setSelectedArenas] = useState<string[]>([(clubSettings.arenasAvailable && clubSettings.arenasAvailable[0]) || 'Pista de Salto Principal']);
   const [bio, setBio] = useState('');
 
   if (!isOpen) return null;
@@ -38,7 +38,7 @@ export const NewTeacherModal: React.FC<NewTeacherModalProps> = ({ isOpen, onClos
       phone: phone || '+34 622 111 222',
       email: email || `${name.toLowerCase().replace(/\s+/g, '.')}@equeli-club.com`,
       avatarUrl: `https://images.unsplash.com/photo-${1534528741775 + Math.floor(Math.random() * 800)}?auto=format&fit=crop&w=300&q=80`,
-      assignedArenas: selectedArenas.length > 0 ? selectedArenas : [clubSettings.arenasAvailable[0]],
+      assignedArenas: selectedArenas.length > 0 ? selectedArenas : [(clubSettings.arenasAvailable && clubSettings.arenasAvailable[0]) || 'Pista Principal'],
       totalStudentsActive: 0,
       weeklyHours: Number(weeklyHours),
       status: 'Activo',
@@ -134,7 +134,7 @@ export const NewTeacherModal: React.FC<NewTeacherModalProps> = ({ isOpen, onClos
             <div>
               <label className="block text-xs font-bold text-[#2c1a0e] mb-1">Pistas Habilitadas</label>
               <div className="flex flex-wrap gap-1.5 pt-1">
-                {clubSettings.arenasAvailable.map(arena => (
+                {(clubSettings.arenasAvailable || []).map(arena => (
                   <button
                     key={arena}
                     type="button"

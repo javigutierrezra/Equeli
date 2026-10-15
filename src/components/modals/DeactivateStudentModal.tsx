@@ -39,7 +39,7 @@ export const DeactivateStudentModal: React.FC<DeactivateStudentModalProps> = ({
 
   const symbol = clubSettings.rules?.currencySymbol || '$';
   const commitments = getStudentCommitments(student.id);
-  const operatorName = userRole === 'admin' ? 'Administrador' : activeTeacher.name;
+  const operatorName = userRole === 'admin' ? 'Administrador' : (activeTeacher?.name || 'Profesor');
 
   const handleConfirm = () => {
     const res = deactivateStudentWithAudit(student.id, operatorName, reason);

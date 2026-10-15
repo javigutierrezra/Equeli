@@ -30,8 +30,8 @@ export const TeacherHorses: React.FC = () => {
       {/* Grid of School Horses */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
         {schoolHorses.map(horse => {
-          const mins = horse.currentDailyMinutes;
-          const maxMins = horse.maxDailyMinutes;
+          const mins = horse.currentDailyMinutes || 0;
+          const maxMins = horse.maxDailyMinutes || 120;
           const pct = Math.round((mins / maxMins) * 100);
           const isOver = pct >= 90;
           const isMid = pct >= 60 && pct < 90;
@@ -88,13 +88,13 @@ export const TeacherHorses: React.FC = () => {
                     <div className="flex justify-between items-center text-[11px]">
                       <span className="text-[#7a5c43]">Saltos acumulados:</span>
                       <strong className="text-[#54331c]">
-                        {horse.currentDailyJumps} / {horse.maxDailyJumps} saltos
+                        {horse.currentDailyJumps || 0} / {horse.maxDailyJumps || 40} saltos
                       </strong>
                     </div>
                     <div className="w-full bg-[#ede5d8] rounded-full h-1.5 overflow-hidden">
                       <div
                         className="bg-[#54331c] h-1.5 rounded-full"
-                        style={{ width: `${Math.min(Math.round((horse.currentDailyJumps / horse.maxDailyJumps) * 100), 100)}%` }}
+                        style={{ width: `${Math.min(Math.round(((horse.currentDailyJumps || 0) / (horse.maxDailyJumps || 40)) * 100), 100)}%` }}
                       ></div>
                     </div>
                   </div>

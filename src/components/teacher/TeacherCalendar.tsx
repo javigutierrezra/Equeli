@@ -37,11 +37,11 @@ export const TeacherCalendar: React.FC = () => {
   } = useEqueli();
 
   // If admin views this, let them choose which teacher to view (default to activeTeacher or t-2)
-  const [selectedTeacherId, setSelectedTeacherId] = useState<string>(activeTeacher.id);
-  const currentTeacher = teachers.find(t => t.id === selectedTeacherId) || activeTeacher;
+  const [selectedTeacherId, setSelectedTeacherId] = useState<string>(activeTeacher?.id || (teachers[0]?.id || 't-2'));
+  const currentTeacher = teachers.find(t => t.id === selectedTeacherId) || activeTeacher || teachers[0];
 
   // Working hours of current teacher
-  const workingHours = getTeacherWorkingHours(currentTeacher.id);
+  const workingHours = getTeacherWorkingHours(currentTeacher?.id || 't-1');
 
   // Month navigation: using Year & Month (0-indexed: 9 = October)
   // Default to October 2026 (matching system date 2026-10-14)
@@ -86,7 +86,7 @@ export const TeacherCalendar: React.FC = () => {
   // Lessons for current teacher
   const teacherLessons = useMemo(() => {
     return lessons.filter(l => {
-      const isTeacher = l.teacherId === currentTeacher.id || l.teacherName === currentTeacher.name;
+      const isTeacher = currentTeacher ? (l.teacherId === currentTeacher.id || l.teacherName === currentTeacher.name) : true;
       if (!isTeacher) return false;
       if (statusFilter !== 'all' && l.status !== statusFilter) return false;
       if (typeFilter === 'individual' && l.isGroup) return false;

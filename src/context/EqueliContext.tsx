@@ -232,14 +232,48 @@ interface EqueliContextType {
 
 const EqueliContext = createContext<EqueliContextType | undefined>(undefined);
 
-// Helper to convert "HH:MM" to minutes of day
-const timeToMinutes = (t: string): number => {
-  const [h, m] = t.split(':').map(Number);
-  return (h || 0) * 60 + (m || 0);
+const CURRENT_SCHEMA_VERSION = 'equeli_v2_chile';
+
+// Check and perform auto-migration if schema is from an earlier iteration
+const checkSchemaMigration = () => {
+  try {
+    const savedVersion = localStorage.getItem('equeli_schema_version');
+    if (savedVersion !== CURRENT_SCHEMA_VERSION) {
+      // Clear legacy storage to prevent schema mismatch blank-screen crashes
+      const keysToClear = [
+        'equeli_horses',
+        'equeli_students',
+        'equeli_teachers',
+        'equeli_lessons',
+        'equeli_invoices',
+        'equeli_packages',
+        'equeli_movements',
+        'equeli_whatsapp_logs',
+        'equeli_settings'
+      ];
+      keysToClear.forEach(k => localStorage.removeItem(k));
+      localStorage.setItem('equeli_schema_version', CURRENT_SCHEMA_VERSION);
+    }
+  } catch (e) {
+    console.warn('LocalStorage migration warning:', e);
+  }
 };
 
-// Helper to convert minutes of day to "HH:MM"
+// Execute schema check immediately before state init
+checkSchemaMigration();
+
+// Helper to convert "HH:MM" to minutes of day with robust fallback
+const timeToMinutes = (t: string | undefined): number => {
+  if (!t || typeof t !== 'string') return 0;
+  const parts = t.split(':');
+  const h = Number(parts[0]) || 0;
+  const m = Number(parts[1]) || 0;
+  return h * 60 + m;
+};
+
+// Helper to convert minutes of day to "HH:MM" with robust fallback
 const minutesToTime = (mins: number): string => {
+  if (typeof mins !== 'number' || isNaN(mins) || mins < 0) return '00:00';
   const h = Math.floor(mins / 60);
   const m = mins % 60;
   return `${h.toString().padStart(2, '0')}:${m.toString().padStart(2, '0')}`;
@@ -258,56 +292,170 @@ export const EqueliProvider: React.FC<{ children: React.ReactNode }> = ({ childr
   const [activeTeacherTab, setActiveTeacherTab] = useState<TeacherTab>('dashboard');
 
   const [horses, setHorses] = useState<Horse[]>(() => {
-    const saved = localStorage.getItem('equeli_horses');
-    return saved ? JSON.parse(saved) : INITIAL_HORSES;
+    try {
+      const saved = localStorage.getItem('equeli_horses');
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (Array.isArray(parsed) && parsed.length > 0) {
+          return parsed.map(h => ({
+            ...h,
+            currentDailyMinutes: typeof h.currentDailyMinutes === 'number' ? h.currentDailyMinutes : 0,
+            maxDailyMinutes: h.maxDailyMinutes || 120,
+            currentDailyJumps: typeof h.currentDailyJumps === 'number' ? h.currentDailyJumps : 0,
+            maxDailyJumps: h.maxDailyJumps || 40,
+            ownerType: h.ownerType || 'Propio Escuela'
+          }));
+        }
+      }
+    } catch (e) {}
+    return INITIAL_HORSES;
   });
 
   const [students, setStudents] = useState<Student[]>(() => {
-    const saved = localStorage.getItem('equeli_students');
-    return saved ? JSON.parse(saved) : INITIAL_STUDENTS;
+    try {
+      const saved = localStorage.getItem('equeli_students');
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (Array.isArray(parsed) && parsed.length > 0) {
+          return parsed.map(s => ({
+            ...s,
+            status: s.status || 'Activo',
+            financialBalanceDue: typeof s.financialBalanceDue === 'number' ? s.financialBalanceDue : 0,
+            sessionBalance: typeof s.sessionBalance === 'number' ? s.sessionBalance : (s.totalClassesEnrolled || 4),
+            activePlan: s.activePlan || 'Plan Semanal (4 clases)',
+            monthlyFee: typeof s.monthlyFee === 'number' ? s.monthlyFee : 15000,
+            guardianName: s.guardianName || s.name,
+            guardianPhone: s.guardianPhone || '+56 9 6844 9779'
+          }));
+        }
+      }
+    } catch (e) {}
+    return INITIAL_STUDENTS;
   });
 
   const [teachers, setTeachers] = useState<Teacher[]>(() => {
-    const saved = localStorage.getItem('equeli_teachers');
-    return saved ? JSON.parse(saved) : INITIAL_TEACHERS;
+    try {
+      const saved = localStorage.getItem('equeli_teachers');
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (Array.isArray(parsed) && parsed.length > 0) {
+          return parsed.map(t => ({
+            ...t,
+            assignedArenas: Array.isArray(t.assignedArenas) && t.assignedArenas.length > 0
+              ? t.assignedArenas
+              : INITIAL_CLUB_SETTINGS.arenasAvailable,
+            workingHours: t.workingHours || INITIAL_TEACHERS[0].workingHours,
+            weeklyHours: t.weeklyHours || 24,
+            status: t.status || 'Activo'
+          }));
+        }
+      }
+    } catch (e) {}
+    return INITIAL_TEACHERS;
   });
 
   const [lessons, setLessons] = useState<Lesson[]>(() => {
-    const saved = localStorage.getItem('equeli_lessons');
-    return saved ? JSON.parse(saved) : INITIAL_LESSONS;
+    try {
+      const saved = localStorage.getItem('equeli_lessons');
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (Array.isArray(parsed) && parsed.length > 0) {
+          return parsed.map(l => ({
+            ...l,
+            participants: Array.isArray(l.participants) && l.participants.length > 0
+              ? l.participants
+              : [
+                  {
+                    studentId: l.studentId,
+                    studentName: l.studentName,
+                    studentLevel: l.studentLevel || 'Iniciación',
+                    horseId: l.horseId,
+                    horseName: l.horseName,
+                    attendance: l.attendance || 'Pendiente',
+                    sessionDeducted: l.status === 'Completada',
+                    notes: l.teacherNotes || ''
+                  }
+                ],
+            arena: l.arena || INITIAL_CLUB_SETTINGS.arenasAvailable[0],
+            status: l.status || 'Programada',
+            durationMinutes: l.durationMinutes || 45,
+            startTime: l.startTime || '10:00'
+          }));
+        }
+      }
+    } catch (e) {}
+    return INITIAL_LESSONS;
   });
 
   const [invoices, setInvoices] = useState<PaymentInvoice[]>(() => {
-    const saved = localStorage.getItem('equeli_invoices');
-    return saved ? JSON.parse(saved) : INITIAL_INVOICES;
+    try {
+      const saved = localStorage.getItem('equeli_invoices');
+      return saved ? JSON.parse(saved) : INITIAL_INVOICES;
+    } catch (e) {
+      return INITIAL_INVOICES;
+    }
   });
 
   const [sessionPackages, setSessionPackages] = useState<SessionPackage[]>(() => {
-    const saved = localStorage.getItem('equeli_packages');
-    return saved ? JSON.parse(saved) : INITIAL_SESSION_PACKAGES;
+    try {
+      const saved = localStorage.getItem('equeli_packages');
+      return saved ? JSON.parse(saved) : INITIAL_SESSION_PACKAGES;
+    } catch (e) {
+      return INITIAL_SESSION_PACKAGES;
+    }
   });
 
   const [accountMovements, setAccountMovements] = useState<AccountMovement[]>(() => {
-    const saved = localStorage.getItem('equeli_movements');
-    return saved ? JSON.parse(saved) : INITIAL_ACCOUNT_MOVEMENTS;
+    try {
+      const saved = localStorage.getItem('equeli_movements');
+      return saved ? JSON.parse(saved) : INITIAL_ACCOUNT_MOVEMENTS;
+    } catch (e) {
+      return INITIAL_ACCOUNT_MOVEMENTS;
+    }
   });
 
   const [whatsappLogs, setWhatsappLogs] = useState<WhatsAppReminderLog[]>(() => {
-    const saved = localStorage.getItem('equeli_whatsapp_logs');
-    return saved ? JSON.parse(saved) : INITIAL_WHATSAPP_LOGS;
+    try {
+      const saved = localStorage.getItem('equeli_whatsapp_logs');
+      return saved ? JSON.parse(saved) : INITIAL_WHATSAPP_LOGS;
+    } catch (e) {
+      return INITIAL_WHATSAPP_LOGS;
+    }
   });
 
   const [clubSettings, setClubSettings] = useState<ClubSettings>(() => {
-    const saved = localStorage.getItem('equeli_settings');
-    return saved ? JSON.parse(saved) : INITIAL_CLUB_SETTINGS;
+    try {
+      const saved = localStorage.getItem('equeli_settings');
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        return {
+          ...INITIAL_CLUB_SETTINGS,
+          ...parsed,
+          arenasAvailable: Array.isArray(parsed.arenasAvailable) && parsed.arenasAvailable.length > 0
+            ? parsed.arenasAvailable
+            : INITIAL_CLUB_SETTINGS.arenasAvailable,
+          rules: {
+            ...INITIAL_CLUB_SETTINGS.rules,
+            ...(parsed.rules || {})
+          }
+        };
+      }
+    } catch (e) {}
+    return INITIAL_CLUB_SETTINGS;
   });
 
   const [contactMessages, setContactMessages] = useState<ContactMessage[]>(() => {
-    const saved = localStorage.getItem('equeli_contacts');
-    return saved ? JSON.parse(saved) : [];
+    try {
+      const saved = localStorage.getItem('equeli_contacts');
+      return saved ? JSON.parse(saved) : [];
+    } catch (e) {
+      return [];
+    }
   });
 
-  const [activeTeacher, setActiveTeacher] = useState<Teacher>(teachers[0] || INITIAL_TEACHERS[0]);
+  const [activeTeacher, setActiveTeacher] = useState<Teacher>(() => {
+    return teachers[0] || INITIAL_TEACHERS[0];
+  });
 
   // Sync state to localStorage
   useEffect(() => { localStorage.setItem('equeli_view', currentView); }, [currentView]);
@@ -325,9 +473,10 @@ export const EqueliProvider: React.FC<{ children: React.ReactNode }> = ({ childr
 
   const loginAs = (role: UserRole, teacherId?: string) => {
     setUserRole(role);
-    if (role === 'teacher' && teacherId) {
-      const found = teachers.find(t => t.id === teacherId);
-      if (found) setActiveTeacher(found);
+    if (role === 'teacher') {
+      const targetId = teacherId || (teachers[0] ? teachers[0].id : INITIAL_TEACHERS[0].id);
+      const found = teachers.find(t => t.id === targetId) || teachers[0] || INITIAL_TEACHERS[0];
+      setActiveTeacher(found);
     }
     setCurrentView('app');
   };

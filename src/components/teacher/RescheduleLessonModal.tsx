@@ -128,7 +128,7 @@ export const RescheduleLessonModal: React.FC<RescheduleLessonModalProps> = ({
     setIsSubmitting(true);
     setErrorMessage('');
 
-    const performer = userRole === 'admin' ? 'Administración' : activeTeacher.name;
+    const performer = userRole === 'admin' ? 'Administración' : (activeTeacher?.name || 'Profesor');
 
     const result = rescheduleLesson({
       lessonId: lesson.id,

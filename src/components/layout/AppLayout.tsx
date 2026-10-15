@@ -104,10 +104,10 @@ export const AppLayout: React.FC<AppLayoutProps> = ({ children }) => {
           <span className="text-lg">{userRole === 'admin' ? '👑' : '🎓'}</span>
           <div className="min-w-0">
             <span className="text-xs font-black block text-[#2c1a0e] truncate">
-              {userRole === 'admin' ? 'Administrador Club' : activeTeacher.name}
+              {userRole === 'admin' ? 'Administrador Club' : (activeTeacher?.name || 'Profesor')}
             </span>
             <span className="text-[10px] text-[#5a3e2b] block truncate">
-              {userRole === 'admin' ? 'Dirección & Finanzas' : activeTeacher.specialty}
+              {userRole === 'admin' ? 'Dirección & Finanzas' : (activeTeacher?.specialty || 'Instructor')}
             </span>
           </div>
         </div>
@@ -370,7 +370,7 @@ export const AppLayout: React.FC<AppLayoutProps> = ({ children }) => {
                 ? 'bg-[#e8f5e9] border-[#c8e6c9] text-[#1e5631]'
                 : 'bg-[#ede3d5] border-[#d8c7b3] text-[#54331c]'
             }`}>
-              {userRole === 'admin' ? '👑 Admin' : `🎓 Prof. ${activeTeacher.name}`}
+              {userRole === 'admin' ? '👑 Admin' : `🎓 Prof. ${activeTeacher?.name || 'Profesor'}`}
             </span>
           </div>
 

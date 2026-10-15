@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { EqueliProvider, useEqueli } from './context/EqueliContext';
+import { ErrorBoundary } from './components/common/ErrorBoundary';
 import { LandingPage } from './components/landing/LandingPage';
 import { LoginModal } from './components/auth/LoginModal';
 import { AppLayout } from './components/layout/AppLayout';
@@ -40,12 +41,20 @@ const MainNavigator: React.FC = () => {
 
   // 1. Landing View
   if (currentView === 'landing') {
-    return <LandingPage />;
+    return (
+      <ErrorBoundary fallbackTitle="Detalle al cargar la página pública">
+        <LandingPage />
+      </ErrorBoundary>
+    );
   }
 
   // 2. Login View
   if (currentView === 'login') {
-    return <LoginModal />;
+    return (
+      <ErrorBoundary fallbackTitle="Detalle al cargar el acceso">
+        <LoginModal />
+      </ErrorBoundary>
+    );
   }
 
   // 3. SaaS Application View (Admin or Teacher Portal)
@@ -53,7 +62,7 @@ const MainNavigator: React.FC = () => {
     <>
       <AppLayout>
         {userRole === 'admin' && (
-          <>
+          <ErrorBoundary fallbackTitle="Detalle al cargar este módulo administrativo">
             {activeAdminTab === 'dashboard' && <AdminDashboard />}
             {activeAdminTab === 'horses' && <AdminHorses onOpenNewHorse={() => setIsNewHorseModalOpen(true)} />}
             {activeAdminTab === 'students' && <AdminStudents onOpenNewStudent={() => setIsNewStudentModalOpen(true)} />}
@@ -62,17 +71,25 @@ const MainNavigator: React.FC = () => {
             {activeAdminTab === 'payments' && <AdminPayments onOpenNewPayment={() => setIsNewPaymentModalOpen(true)} />}
             {activeAdminTab === 'whatsapp' && <AdminWhatsAppReminders />}
             {activeAdminTab === 'settings' && <AdminSettings />}
-          </>
+            {/* Fallback if an obsolete tab name was selected */}
+            {!['dashboard', 'horses', 'students', 'teachers', 'lessons', 'payments', 'whatsapp', 'settings'].includes(activeAdminTab) && (
+              <AdminDashboard />
+            )}
+          </ErrorBoundary>
         )}
 
         {userRole === 'teacher' && (
-          <>
+          <ErrorBoundary fallbackTitle="Detalle al cargar este módulo del profesor">
             {activeTeacherTab === 'dashboard' && <TeacherDashboard />}
             {activeTeacherTab === 'calendar' && <TeacherCalendar />}
             {activeTeacherTab === 'lessons' && <TeacherLessons />}
             {activeTeacherTab === 'students' && <TeacherStudents />}
             {activeTeacherTab === 'horses' && <TeacherHorses />}
-          </>
+            {/* Fallback if an obsolete tab name was selected */}
+            {!['dashboard', 'calendar', 'lessons', 'students', 'horses'].includes(activeTeacherTab) && (
+              <TeacherDashboard />
+            )}
+          </ErrorBoundary>
         )}
       </AppLayout>
 
@@ -103,9 +120,11 @@ const MainNavigator: React.FC = () => {
 
 export function App() {
   return (
-    <EqueliProvider>
-      <MainNavigator />
-    </EqueliProvider>
+    <ErrorBoundary fallbackTitle="Error general en la plataforma Equeli">
+      <EqueliProvider>
+        <MainNavigator />
+      </EqueliProvider>
+    </ErrorBoundary>
   );
 }
 

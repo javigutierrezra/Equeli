@@ -17,7 +17,7 @@ export const NewLessonModal: React.FC<NewLessonModalProps> = ({ isOpen, onClose 
   const [startTime, setStartTime] = useState('11:00');
   const [durationMinutes, setDurationMinutes] = useState(45);
   const [teacherId, setTeacherId] = useState(teachers[0]?.id || '');
-  const [arena, setArena] = useState<any>(clubSettings.arenasAvailable[0] || 'Pista de Salto Principal');
+  const [arena, setArena] = useState<any>((clubSettings.arenasAvailable && clubSettings.arenasAvailable[0]) || 'Pista de Salto Principal');
   const [discipline, setDiscipline] = useState<Discipline>('Salto');
   const [estimatedJumps, setEstimatedJumps] = useState(10);
   const [errorMessage, setErrorMessage] = useState('');
@@ -296,7 +296,7 @@ export const NewLessonModal: React.FC<NewLessonModalProps> = ({ isOpen, onClose 
                 onChange={e => setArena(e.target.value)}
                 className="w-full bg-[#faf7f2] border border-[#e6ddd2] rounded-xl px-3 py-2 text-[#2c1a0e] focus:outline-none focus:border-[#1e5631]"
               >
-                {clubSettings.arenasAvailable.map(a => (
+                {(clubSettings.arenasAvailable || []).map(a => (
                   <option key={a} value={a}>{a}</option>
                 ))}
               </select>

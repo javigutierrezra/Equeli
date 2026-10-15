@@ -82,7 +82,7 @@ export const AdminTeachers: React.FC<AdminTeachersProps> = ({ onOpenNewTeacher }
                 <div className="text-xs space-y-1">
                   <span className="text-[11px] font-semibold text-[#7a5c43] block">Pistas Asignadas:</span>
                   <div className="flex flex-wrap gap-1">
-                    {teacher.assignedArenas.map((ar, idx) => (
+                    {(teacher.assignedArenas || []).map((ar, idx) => (
                       <span key={idx} className="text-[10px] px-2 py-0.5 rounded bg-[#ede3d5] text-[#54331c] font-bold">
                         {ar}
                       </span>

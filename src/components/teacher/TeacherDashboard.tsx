@@ -12,14 +12,14 @@ export const TeacherDashboard: React.FC = () => {
   } = useEqueli();
 
   // Filter lessons for this teacher
-  const teacherLessons = lessons.filter(l => l.teacherId === activeTeacher.id || l.teacherName === activeTeacher.name);
-  const myStudents = students.filter(s => s.assignedTeacherId === activeTeacher.id);
+  const teacherLessons = lessons.filter(l => l.teacherId === activeTeacher?.id || l.teacherName === activeTeacher?.name);
+  const myStudents = students.filter(s => s.assignedTeacherId === activeTeacher?.id);
   const completedLessons = teacherLessons.filter(l => l.status === 'Completada').length;
   const pendingLessons = teacherLessons.filter(l => l.status !== 'Completada');
   const rescheduledLessons = teacherLessons.filter(l => l.status === 'Reprogramada').length;
 
   const schoolHorses = horses.filter(h => h.ownerType === 'Propio Escuela');
-  const overworkedHorses = schoolHorses.filter(h => h.currentDailyMinutes >= h.maxDailyMinutes * 0.9);
+  const overworkedHorses = schoolHorses.filter(h => (h.currentDailyMinutes || 0) >= (h.maxDailyMinutes || 120) * 0.9);
 
   return (
     <div className="space-y-6">
@@ -28,18 +28,18 @@ export const TeacherDashboard: React.FC = () => {
       <div className="bg-white p-6 sm:p-8 rounded-3xl border border-[#e8ded3] shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div className="flex items-start sm:items-center space-x-4">
           <img
-            src={activeTeacher.avatarUrl}
-            alt={activeTeacher.name}
+            src={activeTeacher?.avatarUrl || 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=300&q=80'}
+            alt={activeTeacher?.name || 'Profesor'}
             className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl object-cover border-2 border-[#e8ded3] shadow-xs flex-shrink-0"
           />
           <div>
             <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-[#ede3d5] text-[#54331c] border border-[#d8c7b3] text-[10px] font-black uppercase mb-1.5">
               <span>🎓 Instructor Oficial</span>
               <span>·</span>
-              <span>{activeTeacher.specialty}</span>
+              <span>{activeTeacher?.specialty || 'Instructor Ecuestre'}</span>
             </div>
             <h2 className="text-2xl sm:text-3xl font-black text-[#2c1a0e]">
-              ¡Hola, {activeTeacher.name}!
+              ¡Hola, {activeTeacher?.name || 'Profesor'}!
             </h2>
             <p className="text-xs text-[#5a3e2b] mt-1 max-w-xl">
               Tienes <strong>{teacherLessons.length} clases programadas</strong> este mes. Gestiona tu calendario, huecos disponibles y reagenda alumnos con total seguridad.

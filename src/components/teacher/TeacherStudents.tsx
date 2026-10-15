@@ -38,7 +38,7 @@ export const TeacherStudents: React.FC = () => {
   const [feedbackMsg, setFeedbackMsg] = useState('');
 
   // Students assigned to this teacher
-  const myStudents = students.filter(s => s.assignedTeacherId === activeTeacher.id);
+  const myStudents = students.filter(s => s.assignedTeacherId === activeTeacher?.id);
 
   const filteredStudents = myStudents.filter(s => {
     const matchesSearch =
@@ -54,7 +54,7 @@ export const TeacherStudents: React.FC = () => {
   const inactiveCount = myStudents.filter(s => (s.status || 'Activo') === 'Inactivo').length;
 
   const handleReactivate = (student: Student) => {
-    const res = reactivateStudentWithAudit(student.id, activeTeacher.name);
+    const res = reactivateStudentWithAudit(student.id, activeTeacher?.name || 'Profesor');
     setFeedbackMsg(res.message);
     setTimeout(() => setFeedbackMsg(''), 6000);
   };
@@ -72,7 +72,7 @@ export const TeacherStudents: React.FC = () => {
             <span className="text-xs text-[#7a5c43] font-medium">Gestión de Alumnos Asignados</span>
           </div>
           <h2 className="text-xl sm:text-2xl font-black text-[#2c1a0e] mt-1 flex items-center space-x-2">
-            <span>👨‍🎓 Alumnos a Cargo ({activeTeacher.name})</span>
+            <span>👨‍🎓 Alumnos a Cargo ({activeTeacher?.name || 'Profesor'})</span>
           </h2>
           <p className="text-xs text-[#7a5c43] mt-0.5">
             Consulta el saldo de clases de tus jinetes, asistencias registradas, estado de matrícula y datos de contacto de tutores.

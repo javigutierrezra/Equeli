@@ -309,7 +309,7 @@ export const AdminLessons: React.FC<AdminLessonsProps> = ({ onOpenNewLesson }) =
               className="w-full bg-[#faf7f2] border border-[#e8ded3] rounded-xl px-2.5 py-1.5 text-[#2c1a0e] font-medium"
             >
               <option value="all">Todas las Pistas</option>
-              {clubSettings.arenasAvailable.map(a => (
+              {(clubSettings.arenasAvailable || []).map(a => (
                 <option key={a} value={a}>{a}</option>
               ))}
             </select>

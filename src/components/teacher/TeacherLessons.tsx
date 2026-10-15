@@ -20,7 +20,7 @@ export const TeacherLessons: React.FC = () => {
   const [targetHorseId, setTargetHorseId] = useState<string>('');
   const [toastMsg, setToastMsg] = useState<string>('');
 
-  const teacherLessons = lessons.filter(l => l.teacherId === activeTeacher.id || l.teacherName === activeTeacher.name);
+  const teacherLessons = lessons.filter(l => l.teacherId === activeTeacher?.id || l.teacherName === activeTeacher?.name);
   const schoolHorses = horses.filter(h => h.ownerType === 'Propio Escuela');
   const currentSwitchingLesson = lessons.find(l => l.id === switchingLessonId);
 
@@ -49,7 +49,7 @@ export const TeacherLessons: React.FC = () => {
             <span>📅 Mis Clases & Asistencias en Pista</span>
           </h2>
           <p className="text-xs text-[#7a5c43] mt-1">
-            Profesor: <strong>{activeTeacher.name}</strong> · Pasa lista individual por alumno, evalúa el progreso técnico y previene sobreesfuerzos de los caballos.
+            Profesor: <strong>{activeTeacher?.name || 'Profesor'}</strong> · Pasa lista individual por alumno, evalúa el progreso técnico y previene sobreesfuerzos de los caballos.
           </p>
         </div>
 

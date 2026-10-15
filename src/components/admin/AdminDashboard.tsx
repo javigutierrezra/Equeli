@@ -43,7 +43,8 @@ export const AdminDashboard: React.FC = () => {
   const schoolHorses = horses.filter(h => h.ownerType === 'Propio Escuela').length;
   const privateHorses = horses.filter(h => h.ownerType === 'Pensionista Privado').length;
   const expiredFarriers = horses.filter(h => h.farrierStatus === 'Vencido');
-  const occupancyRate = Math.round((totalHorses / clubSettings.totalStallsCapacity) * 100);
+  const stallsCapacity = clubSettings.totalStallsCapacity || 25;
+  const occupancyRate = Math.min(Math.round((totalHorses / stallsCapacity) * 100), 100);
 
   // 2. Financial Metrics connected with Ledger & Packages
   const totalPaidMovements = accountMovements
@@ -85,7 +86,7 @@ export const AdminDashboard: React.FC = () => {
   // 5. School horses fatigue
   const schoolHorsesList = horses.filter(h => h.ownerType === 'Propio Escuela');
   const avgFatigue = schoolHorsesList.length > 0
-    ? Math.round(schoolHorsesList.reduce((sum, h) => sum + (h.currentDailyMinutes / h.maxDailyMinutes), 0) / schoolHorsesList.length * 100)
+    ? Math.round(schoolHorsesList.reduce((sum, h) => sum + ((h.currentDailyMinutes || 0) / (h.maxDailyMinutes || 120)), 0) / schoolHorsesList.length * 100)
     : 0;
 
   return (
@@ -393,7 +394,9 @@ export const AdminDashboard: React.FC = () => {
 
             <div className="space-y-3">
               {schoolHorsesList.map(h => {
-                const pct = Math.round((h.currentDailyMinutes / h.maxDailyMinutes) * 100);
+                const currentMins = h.currentDailyMinutes || 0;
+                const maxMins = h.maxDailyMinutes || 120;
+                const pct = Math.round((currentMins / maxMins) * 100);
                 const isHigh = pct >= 85;
 
                 return (
@@ -401,7 +404,7 @@ export const AdminDashboard: React.FC = () => {
                     <div className="flex items-center justify-between">
                       <strong className="text-xs text-[#2c1a0e]">{h.name}</strong>
                       <span className={`text-[10px] font-bold ${isHigh ? 'text-red-700' : 'text-[#1e5631]'}`}>
-                        {h.currentDailyMinutes}/{h.maxDailyMinutes} min ({pct}%)
+                        {currentMins}/{maxMins} min ({pct}%)
                       </span>
                     </div>
                     <div className="w-full bg-[#ede5d8] rounded-full h-1.5 overflow-hidden">
@@ -420,11 +423,11 @@ export const AdminDashboard: React.FC = () => {
           <div className="bg-white rounded-3xl border border-[#e8ded3] p-6 space-y-3 shadow-sm text-xs">
             <h3 className="text-sm font-black text-[#2c1a0e] flex items-center space-x-2">
               <Calendar className="w-4 h-4 text-[#1e5631]" />
-              <span>Pistas Disponibles ({clubSettings.arenasAvailable.length})</span>
+              <span>Pistas Disponibles ({(clubSettings.arenasAvailable || []).length})</span>
             </h3>
 
             <div className="space-y-2">
-              {clubSettings.arenasAvailable.map((arena, i) => (
+              {(clubSettings.arenasAvailable || []).map((arena, i) => (
                 <div key={i} className="p-2.5 rounded-xl bg-[#fbf9f4] border border-[#ebdccb] flex items-center justify-between">
                   <span className="text-xs text-[#2c1a0e] truncate font-medium">{arena}</span>
                   <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-[#e8f5e9] text-[#1e5631] shrink-0">
