@@ -90,8 +90,8 @@ export const BenefitsSection: React.FC = () => {
           <div className="lg:col-span-5 space-y-4">
             <div className="rounded-3xl overflow-hidden border border-[#d8c7b3] shadow-xl relative min-h-[420px] bg-[#164228]/10 group">
               <img
-                src="https://images.unsplash.com/photo-1553284965-83fd3e82fa5a?auto=format&fit=crop&w=1000&q=80"
-                alt="Jinete y caballo en pista de entrenamiento ecuestre"
+                src="https://upload.wikimedia.org/wikipedia/commons/a/a9/Paris_Eiffel_Jumping_2018_-_Sergio_Alvarez_Moya_et_Carlo_02.jpg"
+                alt="Jinete y caballo en salto de obstáculos en concurso ecuestre"
                 className="w-full h-full object-cover group-hover:scale-105 transition duration-500"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#164228]/85 via-transparent to-black/20"></div>

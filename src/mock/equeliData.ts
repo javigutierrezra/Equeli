@@ -403,7 +403,7 @@ export const INITIAL_HORSES: Horse[] = [
     lastShoeingDate: '2026-09-18',
     daysToShoeing: 10,
     farrierStatus: 'Al día',
-    photoUrl: 'https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=600&q=80',
+    photoUrl: 'https://upload.wikimedia.org/wikipedia/commons/8/89/Show_jumping.jpg',
     status: 'Apto',
     specialDiet: '3.5 kg Avena chancada + 1 fardo Alfalfa primera flor'
   },

@@ -98,7 +98,7 @@ export const INITIAL_HORSES: Horse[] = [
     healthRecords: [
       { id: 'hr-3', date: '2026-07-10', type: 'Desparasitación', veterinarian: 'Dr. Martín Peñaloza', description: 'Ivermectina + Praziquantel en pasta oral', cost: 30 }
     ],
-    photoUrl: 'https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=600&q=80',
+    photoUrl: 'https://upload.wikimedia.org/wikipedia/commons/8/89/Show_jumping.jpg',
     status: 'Activo'
   },
   {

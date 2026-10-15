@@ -30,6 +30,7 @@ import {
 } from '../mock/equeliData';
 
 export type MainView = 'landing' | 'login' | 'app';
+export type PublicPage = 'inicio' | 'centro-ecuestre' | 'funcionalidades' | 'beneficios' | 'planes' | 'faq' | 'contacto';
 export type AdminTab = 'dashboard' | 'horses' | 'students' | 'teachers' | 'lessons' | 'payments' | 'whatsapp' | 'settings';
 export type TeacherTab = 'dashboard' | 'calendar' | 'lessons' | 'students' | 'horses';
 
@@ -122,6 +123,8 @@ interface EqueliContextType {
   // Navigation & Auth
   currentView: MainView;
   setCurrentView: (view: MainView) => void;
+  publicPage: PublicPage;
+  setPublicPage: (page: PublicPage) => void;
   userRole: UserRole;
   setUserRole: (role: UserRole) => void;
   activeAdminTab: AdminTab;
@@ -290,6 +293,18 @@ export const EqueliProvider: React.FC<{ children: React.ReactNode }> = ({ childr
 
   const [activeAdminTab, setActiveAdminTab] = useState<AdminTab>('dashboard');
   const [activeTeacherTab, setActiveTeacherTab] = useState<TeacherTab>('dashboard');
+
+  const [publicPage, setPublicPageState] = useState<PublicPage>('inicio');
+
+  const setPublicPage = (page: PublicPage) => {
+    setPublicPageState(page);
+    if (currentView !== 'landing') {
+      setCurrentView('landing');
+    }
+    try {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } catch (e) {}
+  };
 
   const [horses, setHorses] = useState<Horse[]>(() => {
     try {
@@ -1677,6 +1692,8 @@ export const EqueliProvider: React.FC<{ children: React.ReactNode }> = ({ childr
       value={{
         currentView,
         setCurrentView,
+        publicPage,
+        setPublicPage,
         userRole,
         setUserRole,
         activeAdminTab,

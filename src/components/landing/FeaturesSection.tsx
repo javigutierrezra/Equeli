@@ -24,7 +24,7 @@ export const FeaturesSection: React.FC = () => {
       description: 'Crea turnos individuales o tandas grupales, asigna caballo, pista y profesor, y registra la asistencia de cada jinete en pista con control de sesiones.',
       example: 'Al confirmar una asistencia, el sistema descuenta automáticamente la sesión del bono del alumno una sola vez.',
       status: 'Implementado y operativo',
-      image: 'https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=800&q=80',
+      image: 'https://upload.wikimedia.org/wikipedia/commons/8/89/Show_jumping.jpg',
       tag: 'Salto & Doma'
     },
     {
@@ -35,7 +35,7 @@ export const FeaturesSection: React.FC = () => {
       description: 'Ficha individual con datos de contacto, tutor responsable, paquetes activos, sesiones compradas, utilizadas y disponibles actualizadas al instante.',
       example: 'Acceso inmediato a la fecha de última clase, próxima clase agendada y estado del bono sin planillas paralelas.',
       status: 'Implementado y operativo',
-      image: 'https://images.unsplash.com/photo-1509205477838-a534e43a849f?auto=format&fit=crop&w=800&q=80',
+      image: 'https://upload.wikimedia.org/wikipedia/commons/4/43/Show_Jumping_-_horse_jumping_over_hurdle_with_boy_riding.jpg',
       tag: 'Jinetes & Tutores'
     },
     {
@@ -46,7 +46,7 @@ export const FeaturesSection: React.FC = () => {
       description: 'Libro de movimientos contables para asentar pagos en efectivo, transferencias o tarjetas. Diferencia nítidamente el dinero cobrado del saldo por cobrar.',
       example: 'Identifica deudores con estado de cuenta al día, pendiente o vencido y fecha límite de pago.',
       status: 'Implementado y operativo',
-      image: 'https://images.unsplash.com/photo-1566251037378-5e04e3bec343?auto=format&fit=crop&w=800&q=80',
+      image: 'https://upload.wikimedia.org/wikipedia/commons/5/57/John_Whitaker_and_Argento_jumping_at_Olympia_2017.jpg',
       tag: 'Caja & Pensiones'
     },
     {
@@ -79,7 +79,7 @@ export const FeaturesSection: React.FC = () => {
       description: 'Panel de control con métricas esenciales para la toma de decisiones: total recaudado, saldo pendiente de cobro, volumen de clases y ocupación de cuadras.',
       example: 'Información consolidada para revisar el rendimiento financiero y operativo de tu centro ecuestre.',
       status: 'Implementado y operativo',
-      image: 'https://images.unsplash.com/photo-1518495973542-4542c06a5843?auto=format&fit=crop&w=800&q=80',
+      image: 'https://upload.wikimedia.org/wikipedia/commons/c/c5/Showjumping.JPG',
       tag: 'Analítica Ecuestre'
     }
   ];

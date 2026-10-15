@@ -14,36 +14,31 @@ import {
 } from 'lucide-react';
 
 export const LandingHero: React.FC = () => {
-  const { setCurrentView, loginAs } = useEqueli();
-
-  const scrollTo = (id: string) => {
-    const el = document.getElementById(id);
-    if (el) el.scrollIntoView({ behavior: 'smooth' });
-  };
+  const { setCurrentView, loginAs, setPublicPage } = useEqueli();
 
   const equestrianCards = [
     {
       title: 'Salto de Obstáculos',
-      level: 'Concurso & Pista',
-      image: 'https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=600&q=80',
+      level: 'Concurso & Pistas',
+      image: 'https://upload.wikimedia.org/wikipedia/commons/8/89/Show_jumping.jpg',
       badge: 'Pista Principal'
     },
     {
-      title: 'Caballos en Libertad',
-      level: 'Bienestar Animal',
+      title: 'Caballos & Bienestar',
+      level: 'Praderas & Descanso',
       image: 'https://images.unsplash.com/photo-1553284965-83fd3e82fa5a?auto=format&fit=crop&w=600&q=80',
-      badge: 'Praderas & Descanso'
+      badge: 'Bienestar Equino'
     },
     {
-      title: 'Cuadras & Boxes',
-      level: 'Alojamiento & Dietas',
-      image: 'https://images.unsplash.com/photo-1566251037378-5e04e3bec343?auto=format&fit=crop&w=600&q=80',
-      badge: 'Boxes Ventilados'
+      title: 'Gran Premio de Salto',
+      level: 'Competición & Técnica',
+      image: 'https://upload.wikimedia.org/wikipedia/commons/c/c5/Showjumping.JPG',
+      badge: 'Boxes & Pistas'
     },
     {
       title: 'Escuela de Jinetes',
       level: 'Iniciación & Tandas',
-      image: 'https://images.unsplash.com/photo-1509205477838-a534e43a849f?auto=format&fit=crop&w=600&q=80',
+      image: 'https://upload.wikimedia.org/wikipedia/commons/4/43/Show_Jumping_-_horse_jumping_over_hurdle_with_boy_riding.jpg',
       badge: 'Alumnos & Niños'
     }
   ];
@@ -87,7 +82,7 @@ export const LandingHero: React.FC = () => {
             </button>
 
             <button
-              onClick={() => scrollTo('funcionalidades')}
+              onClick={() => setPublicPage('funcionalidades')}
               className="w-full sm:w-auto px-7 py-4 rounded-2xl bg-white hover:bg-[#ede5d8] text-[#2c1a0e] font-black text-sm sm:text-base border border-[#d8c7b3] shadow-xs transition active:scale-95 flex items-center justify-center space-x-2"
             >
               <span>Conoce las funcionalidades</span>
@@ -166,14 +161,14 @@ export const LandingHero: React.FC = () => {
               {/* Left: Authentic Show Jumping Equestrian Photo */}
               <div className="lg:col-span-5 relative rounded-2xl overflow-hidden min-h-[260px] sm:min-h-[320px] bg-[#164228]/10 group">
                 <img
-                  src="https://images.unsplash.com/photo-1598974357801-cbca100e65d3?auto=format&fit=crop&w=1200&q=80"
-                  alt="Caballo y jinete en pista de arena de entrenamiento ecuestre"
+                  src="https://upload.wikimedia.org/wikipedia/commons/5/57/John_Whitaker_and_Argento_jumping_at_Olympia_2017.jpg"
+                  alt="Caballo y jinete en salto de obstáculos en pista ecuestre"
                   className="w-full h-full object-cover group-hover:scale-105 transition duration-500"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#164228]/85 via-transparent to-black/10"></div>
                 <div className="absolute bottom-3 left-3 right-3 p-3 bg-white/95 backdrop-blur-md rounded-xl border border-white/40 text-xs">
                   <span className="text-[10px] font-black uppercase text-[#164228] block tracking-wider">
-                    Pista de Arena & Picadero Cubierto
+                    Pistas de Salto & Picadero Cubierto
                   </span>
                   <p className="text-[11px] font-black text-[#2c1a0e] mt-0.5">
                     "Menos administración, más tiempo con los caballos."
@@ -271,6 +266,83 @@ export const LandingHero: React.FC = () => {
 
             </div>
 
+          </div>
+        </div>
+
+        {/* Dedicated Pages Navigation Showcase */}
+        <div className="pt-6 max-w-5xl mx-auto space-y-4">
+          <div className="text-center space-y-1">
+            <span className="text-[11px] font-black uppercase tracking-wider text-[#7a5c43]">
+              Navegación por Áreas de Gestión
+            </span>
+            <h2 className="text-xl sm:text-2xl font-black text-[#2c1a0e]">
+              Cada área de tu centro ecuestre en su página correspondiente
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <button
+              onClick={() => setPublicPage('centro-ecuestre')}
+              className="p-5 rounded-2xl bg-white border border-[#e8ded3] hover:border-[#164228] transition-all hover:shadow-lg text-left group flex flex-col justify-between space-y-3 cursor-pointer"
+            >
+              <div className="space-y-1.5">
+                <div className="w-10 h-10 rounded-xl bg-[#e8f5e9] text-[#164228] flex items-center justify-center text-lg">
+                  🐎
+                </div>
+                <h3 className="font-black text-[#2c1a0e] text-base group-hover:text-[#164228] transition">
+                  Centro Ecuestre & Pistas
+                </h3>
+                <p className="text-xs text-[#5a3e2b] leading-relaxed">
+                  Conoce la gestión de pistas de salto, doma clásica, cuadras, boxes y el control de carga física de los caballos.
+                </p>
+              </div>
+              <span className="text-xs font-black text-[#164228] flex items-center space-x-1 pt-2">
+                <span>Ver página del Centro Ecuestre</span>
+                <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition" />
+              </span>
+            </button>
+
+            <button
+              onClick={() => setPublicPage('funcionalidades')}
+              className="p-5 rounded-2xl bg-white border border-[#e8ded3] hover:border-[#164228] transition-all hover:shadow-lg text-left group flex flex-col justify-between space-y-3 cursor-pointer"
+            >
+              <div className="space-y-1.5">
+                <div className="w-10 h-10 rounded-xl bg-[#f4eee6] text-[#54331c] flex items-center justify-center text-lg">
+                  📋
+                </div>
+                <h3 className="font-black text-[#2c1a0e] text-base group-hover:text-[#164228] transition">
+                  Módulos y Funcionalidades
+                </h3>
+                <p className="text-xs text-[#5a3e2b] leading-relaxed">
+                  Clases y asistencias con descuento automático de bonos, alumnos, pagos, calendario y recordatorios de WhatsApp.
+                </p>
+              </div>
+              <span className="text-xs font-black text-[#164228] flex items-center space-x-1 pt-2">
+                <span>Ver página de Funcionalidades</span>
+                <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition" />
+              </span>
+            </button>
+
+            <button
+              onClick={() => setPublicPage('planes')}
+              className="p-5 rounded-2xl bg-white border border-[#e8ded3] hover:border-[#164228] transition-all hover:shadow-lg text-left group flex flex-col justify-between space-y-3 cursor-pointer"
+            >
+              <div className="space-y-1.5">
+                <div className="w-10 h-10 rounded-xl bg-[#ede5d8] text-[#164228] flex items-center justify-center text-lg">
+                  🇨🇱
+                </div>
+                <h3 className="font-black text-[#2c1a0e] text-base group-hover:text-[#164228] transition">
+                  Planes y Precios (CLP)
+                </h3>
+                <p className="text-xs text-[#5a3e2b] leading-relaxed">
+                  Equeli Esencial ($15.000) y Equeli Plus ($30.000). 100% de funciones incluidas, sin cobros automáticos obligatorios.
+                </p>
+              </div>
+              <span className="text-xs font-black text-[#164228] flex items-center space-x-1 pt-2">
+                <span>Ver página de Planes</span>
+                <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition" />
+              </span>
+            </button>
           </div>
         </div>
 

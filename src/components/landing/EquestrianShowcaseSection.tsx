@@ -17,11 +17,11 @@ export const EquestrianShowcaseSection: React.FC = () => {
 
   const equestrianHighlights = [
     {
-      title: 'Escuela de Salto y Doma Clásica',
+      title: 'Pistas de Salto de Obstáculos',
       subtitle: 'Entrenamiento técnico para todos los niveles',
-      description: 'Organiza tandas formativas infantiles, clases individuales de salto y sesiones de asiento con control automático de cupos por pista y asignación de caballos.',
-      badge: 'Pista de Concurso & Picadero',
-      image: 'https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=1200&q=80',
+      description: 'Organiza tandas formativas, clases individuales de salto y sesiones de asiento con control automático de cupos por pista y asignación de caballos.',
+      badge: 'Pista de Salto & Concurso',
+      image: 'https://upload.wikimedia.org/wikipedia/commons/a/a9/Paris_Eiffel_Jumping_2018_-_Sergio_Alvarez_Moya_et_Carlo_02.jpg',
       stats: 'Hasta 6 jinetes por tanda'
     },
     {
@@ -33,19 +33,19 @@ export const EquestrianShowcaseSection: React.FC = () => {
       stats: 'Ciclo de herraje cada 5 sem.'
     },
     {
-      title: 'Boxes, Cuadras & Pensionistas',
-      subtitle: 'Alojamiento de primer nivel para propietarios',
-      description: 'Gestión individual de camas de viruta, dietas personalizadas para mozos, control de herrador y liquidación mensual de pensiones en moneda nacional (CLP).',
-      badge: 'Caballerizas & Cuadras',
-      image: 'https://images.unsplash.com/photo-1566251037378-5e04e3bec343?auto=format&fit=crop&w=1200&q=80',
-      stats: 'Capacidad y dietas al día'
+      title: 'Doma Clásica & Entrenamiento de Pista',
+      subtitle: 'Técnica ecuestre de precisión y asiento',
+      description: 'Gestión de horarios de picadero cubierto y pista de arena exterior para evitar solapes entre tandas de doma y recorridos de salto.',
+      badge: 'Doma & Picadero',
+      image: 'https://upload.wikimedia.org/wikipedia/commons/2/2d/Dressage_01.jpg',
+      stats: 'Capacidad y pistas al día'
     },
     {
-      title: 'Comunidad de Jinetes & Apoderados',
-      subtitle: 'Coordinación directa y transparente',
+      title: 'Escuela de Iniciación & Jinetes Jóvenes',
+      subtitle: 'Coordinación con apoderados y familias',
       description: 'Fichas administrativas claras con saldo de sesiones disponibles, fecha de vencimiento y envío de confirmaciones o recordatorios directamente por WhatsApp.',
-      badge: 'WhatsApp Integrado',
-      image: 'https://images.unsplash.com/photo-1509205477838-a534e43a849f?auto=format&fit=crop&w=1200&q=80',
+      badge: 'Alumnos & WhatsApp',
+      image: 'https://upload.wikimedia.org/wikipedia/commons/4/43/Show_Jumping_-_horse_jumping_over_hurdle_with_boy_riding.jpg',
       stats: '+56 9 WhatsApp directo'
     }
   ];
