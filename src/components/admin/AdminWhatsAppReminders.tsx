@@ -40,7 +40,7 @@ export const AdminWhatsAppReminders: React.FC = () => {
   // OR 3. has pending session packages with balanceDue > 0
   const debtors = students.map(student => {
     const pendingInvs = invoices.filter(
-      i => (i.studentId === student.id || i.recipientName.includes(student.name)) && i.status === 'Pendiente'
+      i => (i.studentId === student.id || (Boolean(i.recipientName) && i.recipientName.includes(student.name))) && i.status === 'Pendiente'
     );
     const pendingPkgs = sessionPackages.filter(
       p => p.studentId === student.id && p.balanceDue > 0

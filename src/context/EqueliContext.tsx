@@ -390,10 +390,21 @@ export const EqueliProvider: React.FC<{ children: React.ReactNode }> = ({ childr
   const [invoices, setInvoices] = useState<PaymentInvoice[]>(() => {
     try {
       const saved = localStorage.getItem('equeli_invoices');
-      return saved ? JSON.parse(saved) : INITIAL_INVOICES;
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (Array.isArray(parsed) && parsed.length > 0) {
+          return parsed.map(inv => ({
+            ...inv,
+            recipientName: inv.recipientName || 'Cliente',
+            amount: typeof inv.amount === 'number' ? inv.amount : 0,
+            status: inv.status || 'Pendiente'
+          }));
+        }
+      }
     } catch (e) {
       return INITIAL_INVOICES;
     }
+    return INITIAL_INVOICES;
   });
 
   const [sessionPackages, setSessionPackages] = useState<SessionPackage[]>(() => {

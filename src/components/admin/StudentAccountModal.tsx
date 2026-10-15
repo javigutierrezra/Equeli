@@ -92,7 +92,7 @@ export const StudentAccountModal: React.FC<StudentAccountModalProps> = ({
   // 1. Calculations: Packages & Balances
   const studentPackages = sessionPackages.filter(p => p.studentId === currentStudent.id);
   const studentMovements = accountMovements.filter(m => m.studentId === currentStudent.id);
-  const studentInvoices = invoices.filter(i => i.studentId === currentStudent.id || i.recipientName.includes(currentStudent.name));
+  const studentInvoices = invoices.filter(i => i.studentId === currentStudent.id || (Boolean(i.recipientName) && i.recipientName.includes(currentStudent.name)));
   
   const currentDebt = currentStudent.financialBalanceDue || 0;
   const availableSessions = currentStudent.sessionBalance || 0;

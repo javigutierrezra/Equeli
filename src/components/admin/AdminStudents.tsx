@@ -60,8 +60,8 @@ export const AdminStudents: React.FC<AdminStudentsProps> = ({ onOpenNewStudent }
 
   const filteredStudents = students.filter(s => {
     const matchesSearch =
-      s.name.toLowerCase().includes(search.toLowerCase()) ||
-      s.guardianName.toLowerCase().includes(search.toLowerCase());
+      (s.name || '').toLowerCase().includes(search.toLowerCase()) ||
+      (s.guardianName || '').toLowerCase().includes(search.toLowerCase());
 
     if (!matchesSearch) return false;
     if (levelFilter !== 'all' && s.level !== levelFilter) return false;
