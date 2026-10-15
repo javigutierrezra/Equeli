@@ -43,6 +43,12 @@ export const PublicNavbar: React.FC = () => {
               Inicio
             </button>
             <button
+              onClick={() => scrollTo('centro-ecuestre')}
+              className="hover:text-[#164228] transition py-1 focus:outline-none focus:ring-2 focus:ring-[#164228]/30 rounded-lg px-2 flex items-center space-x-1"
+            >
+              <span>Centro Ecuestre</span>
+            </button>
+            <button
               onClick={() => scrollTo('funcionalidades')}
               className="hover:text-[#164228] transition py-1 focus:outline-none focus:ring-2 focus:ring-[#164228]/30 rounded-lg px-2"
             >
@@ -123,6 +129,12 @@ export const PublicNavbar: React.FC = () => {
               className="text-left py-2.5 px-3 rounded-xl hover:bg-[#ede5d8] transition text-[#2c1a0e]"
             >
               Inicio
+            </button>
+            <button
+              onClick={() => scrollTo('centro-ecuestre')}
+              className="text-left py-2.5 px-3 rounded-xl hover:bg-[#ede5d8] transition text-[#2c1a0e]"
+            >
+              Centro Ecuestre & Pistas
             </button>
             <button
               onClick={() => scrollTo('funcionalidades')}

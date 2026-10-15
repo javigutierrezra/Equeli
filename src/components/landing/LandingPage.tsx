@@ -1,6 +1,7 @@
 import React from 'react';
 import { PublicNavbar } from './PublicNavbar';
 import { LandingHero } from './LandingHero';
+import { EquestrianShowcaseSection } from './EquestrianShowcaseSection';
 import { FeaturesSection } from './FeaturesSection';
 import { BenefitsSection } from './BenefitsSection';
 import { PricingSection } from './PricingSection';
@@ -25,8 +26,11 @@ export const LandingPage: React.FC = () => {
       <PublicNavbar />
 
       <main className="flex-1">
-        {/* Sección B: Portada principal */}
+        {/* Sección B: Portada principal con titular y fotos de equitación */}
         <LandingHero />
+
+        {/* Sección Ecuestre: Vida en el centro ecuestre, caballos, cuadras y pistas */}
+        <EquestrianShowcaseSection />
 
         {/* Sección C: Funcionalidades */}
         <FeaturesSection />

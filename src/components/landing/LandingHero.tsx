@@ -8,7 +8,9 @@ import {
   CreditCard,
   UserCheck,
   RotateCcw,
-  Sparkles
+  Sparkles,
+  MapPin,
+  HeartHandshake
 } from 'lucide-react';
 
 export const LandingHero: React.FC = () => {
@@ -19,8 +21,35 @@ export const LandingHero: React.FC = () => {
     if (el) el.scrollIntoView({ behavior: 'smooth' });
   };
 
+  const equestrianCards = [
+    {
+      title: 'Salto de Obstáculos',
+      level: 'Concurso & Pista',
+      image: 'https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=600&q=80',
+      badge: 'Pista Principal'
+    },
+    {
+      title: 'Caballos en Libertad',
+      level: 'Bienestar Animal',
+      image: 'https://images.unsplash.com/photo-1553284965-83fd3e82fa5a?auto=format&fit=crop&w=600&q=80',
+      badge: 'Praderas & Descanso'
+    },
+    {
+      title: 'Cuadras & Boxes',
+      level: 'Alojamiento & Dietas',
+      image: 'https://images.unsplash.com/photo-1566251037378-5e04e3bec343?auto=format&fit=crop&w=600&q=80',
+      badge: 'Boxes Ventilados'
+    },
+    {
+      title: 'Escuela de Jinetes',
+      level: 'Iniciación & Tandas',
+      image: 'https://images.unsplash.com/photo-1509205477838-a534e43a849f?auto=format&fit=crop&w=600&q=80',
+      badge: 'Alumnos & Niños'
+    }
+  ];
+
   return (
-    <section id="inicio" className="relative pt-8 sm:pt-14 pb-20 overflow-hidden bg-[#faf8f5]">
+    <section id="inicio" className="relative pt-6 sm:pt-12 pb-20 overflow-hidden bg-[#faf8f5]">
       {/* Subtle Warm Forest Glow */}
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[900px] h-[550px] bg-gradient-to-tr from-[#164228]/8 via-[#4a7c59]/5 to-transparent rounded-full blur-3xl -z-10 pointer-events-none"></div>
 
@@ -28,18 +57,22 @@ export const LandingHero: React.FC = () => {
         
         {/* Hero Top Tag */}
         <div className="flex flex-col items-center text-center space-y-4">
-          <div className="inline-flex items-center space-x-2.5 px-4 py-1.5 rounded-full bg-[#ede5d8] border border-[#d8c7b3] text-[#4a2e19] text-xs font-bold shadow-2xs">
-            <span className="w-2 h-2 rounded-full bg-[#164228]"></span>
-            <span>Plataforma para Centros Ecuestres & Escuelas de Equitación en Chile</span>
+          <div className="inline-flex items-center space-x-2.5 px-4 py-1.5 rounded-full bg-[#ede5d8] border border-[#d8c7b3] text-[#4a2e19] text-xs font-black uppercase tracking-wider shadow-2xs">
+            <span className="text-sm">🐎</span>
+            <span>Centro Ecuestre · Escuela de Equitación · Club de Salto</span>
           </div>
 
-          {/* Primary Headlines */}
-          <div className="space-y-4 max-w-4xl mx-auto">
-            <h1 className="text-4xl sm:text-6xl lg:text-7xl font-black text-[#2c1a0e] tracking-tight leading-[1.08]">
-              Tu centro ecuestre, <span className="text-[#164228]">mejor organizado.</span>
+          {/* Primary Headlines - USER EXPLICIT REQUEST: "MENOS ADMINISTRACION, MAS TIEMPO CON LOS CABALLOS" */}
+          <div className="space-y-4 max-w-5xl mx-auto">
+            <h1 className="text-3xl sm:text-5xl lg:text-7xl font-black text-[#2c1a0e] tracking-tight leading-[1.08] uppercase">
+              MENOS ADMINISTRACIÓN, <br className="hidden sm:inline" />
+              <span className="text-[#164228] underline decoration-[#164228]/30 decoration-wavy decoration-from-font">
+                MÁS TIEMPO CON LOS CABALLOS.
+              </span>
             </h1>
-            <p className="text-base sm:text-xl text-[#5a3e2b] max-w-2xl mx-auto font-normal leading-relaxed">
-              Gestiona clases, alumnos, asistencias y pagos en un solo lugar. Dedica menos tiempo a las tareas administrativas y más a lo que realmente importa.
+
+            <p className="text-base sm:text-xl text-[#5a3e2b] max-w-3xl mx-auto font-normal leading-relaxed">
+              Equeli es la plataforma de gestión creada para centros ecuestres en Chile. Organiza clases, profesores, jinetes, caballos, asistencias en pista y pagos en un solo lugar.
             </p>
           </div>
 
@@ -49,7 +82,7 @@ export const LandingHero: React.FC = () => {
               onClick={() => setCurrentView('login')}
               className="w-full sm:w-auto px-8 py-4 rounded-2xl bg-[#164228] hover:bg-[#113320] text-white font-black text-sm sm:text-base shadow-xl shadow-[#164228]/25 transition active:scale-95 flex items-center justify-center space-x-2.5 focus:outline-none focus:ring-2 focus:ring-[#164228]/50"
             >
-              <span>Acceso a la demo</span>
+              <span>Acceso a la demo interactiva</span>
               <ArrowRight className="w-5 h-5 stroke-[2.5]" />
             </button>
 
@@ -62,20 +95,50 @@ export const LandingHero: React.FC = () => {
           </div>
 
           {/* Trust Highlights */}
-          <div className="flex flex-wrap items-center justify-center gap-5 sm:gap-8 pt-2 text-xs font-bold text-[#5a3e2b]">
+          <div className="flex flex-wrap items-center justify-center gap-5 sm:gap-8 pt-1 text-xs font-bold text-[#5a3e2b]">
             <div className="flex items-center space-x-2">
               <CheckCircle2 className="w-4 h-4 text-[#164228]" />
-              <span>Control de clases y asistencias</span>
+              <span>Control de clases y pistas</span>
             </div>
             <div className="flex items-center space-x-2">
               <CheckCircle2 className="w-4 h-4 text-[#164228]" />
-              <span>Saldo de sesiones y pagos al día</span>
+              <span>Saldo de bonos y asistencias</span>
             </div>
             <div className="flex items-center space-x-2">
               <CheckCircle2 className="w-4 h-4 text-[#164228]" />
               <span>100% en la nube (computador y celular)</span>
             </div>
           </div>
+        </div>
+
+        {/* EQUESTRIAN LIFE PHOTO STRIP (Shows real horses, riders, stables) */}
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 max-w-5xl mx-auto pt-2">
+          {equestrianCards.map((c, i) => (
+            <div
+              key={i}
+              className="group relative h-40 sm:h-52 rounded-2xl sm:rounded-3xl overflow-hidden border border-[#d8c7b3] shadow-md bg-[#164228]/10"
+            >
+              <img
+                src={c.image}
+                alt={c.title}
+                className="w-full h-full object-cover group-hover:scale-110 transition duration-700"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+
+              <div className="absolute top-2.5 left-2.5">
+                <span className="text-[9px] sm:text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full bg-white/90 text-[#164228] backdrop-blur-xs shadow-2xs">
+                  {c.badge}
+                </span>
+              </div>
+
+              <div className="absolute bottom-2.5 left-2.5 right-2.5 text-white">
+                <span className="text-[10px] text-[#e8ded3] block font-medium">{c.level}</span>
+                <strong className="text-xs sm:text-sm font-black block leading-tight text-[#faf8f5]">
+                  {c.title}
+                </strong>
+              </div>
+            </div>
+          ))}
         </div>
 
         {/* Visual Composition: Real Show Jumping Photo + Software Preview */}
@@ -88,11 +151,11 @@ export const LandingHero: React.FC = () => {
                 <div className="w-3 h-3 rounded-full bg-[#d8c7b3]"></div>
                 <div className="w-3 h-3 rounded-full bg-[#e4d6c4]"></div>
                 <div className="w-3 h-3 rounded-full bg-[#164228]/40"></div>
-                <span className="text-[#7a5c43] font-mono text-[11px] ml-1">equeli.app · Centro Ecuestre Santiago</span>
+                <span className="text-[#7a5c43] font-mono text-[11px] ml-1">equeli.app · Club Ecuestre La Dehesa (Santiago)</span>
               </div>
               <div className="flex items-center space-x-2">
                 <span className="px-2.5 py-0.5 rounded-full bg-[#e8f5e9] text-[#164228] font-bold text-[10px] border border-[#c8e6c9]">
-                  ● Plataforma Activa
+                  ● Pistas y Clases en Vivo
                 </span>
               </div>
             </div>
@@ -103,17 +166,17 @@ export const LandingHero: React.FC = () => {
               {/* Left: Authentic Show Jumping Equestrian Photo */}
               <div className="lg:col-span-5 relative rounded-2xl overflow-hidden min-h-[260px] sm:min-h-[320px] bg-[#164228]/10 group">
                 <img
-                  src="https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=1200&q=80"
-                  alt="Caballo y jinete en salto ecuestre de obstáculos"
+                  src="https://images.unsplash.com/photo-1598974357801-cbca100e65d3?auto=format&fit=crop&w=1200&q=80"
+                  alt="Caballo y jinete en pista de arena de entrenamiento ecuestre"
                   className="w-full h-full object-cover group-hover:scale-105 transition duration-500"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#164228]/80 via-transparent to-black/10"></div>
-                <div className="absolute bottom-3 left-3 right-3 p-3 bg-white/90 backdrop-blur-md rounded-xl border border-white/40 text-xs">
+                <div className="absolute inset-0 bg-gradient-to-t from-[#164228]/85 via-transparent to-black/10"></div>
+                <div className="absolute bottom-3 left-3 right-3 p-3 bg-white/95 backdrop-blur-md rounded-xl border border-white/40 text-xs">
                   <span className="text-[10px] font-black uppercase text-[#164228] block tracking-wider">
-                    Equitación & Pistas de Salto
+                    Pista de Arena & Picadero Cubierto
                   </span>
-                  <p className="text-[11px] font-bold text-[#2c1a0e] mt-0.5">
-                    "Menos tiempo administrando, más tiempo con los caballos."
+                  <p className="text-[11px] font-black text-[#2c1a0e] mt-0.5">
+                    "Menos administración, más tiempo con los caballos."
                   </p>
                 </div>
               </div>
