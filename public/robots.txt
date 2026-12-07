@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+Disallow: /app
+Disallow: /login
+Disallow: /registro
+Disallow: /onboarding
+Disallow: /join/
+Disallow: /admin-equeli
+
+Sitemap: https://equeli.cl/sitemap.xml

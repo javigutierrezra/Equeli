@@ -1,140 +1,75 @@
-import React, { useState } from 'react';
-import { EqueliProvider, useEqueli } from './context/EqueliContext';
+import React from 'react';
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { AuthProvider, useAuth } from './context/AuthContext';
+import { isSupabaseConfigured } from './lib/supabase';
 import { ErrorBoundary } from './components/common/ErrorBoundary';
-import { LandingPage } from './components/landing/LandingPage';
-import { LoginModal } from './components/auth/LoginModal';
-import { AppLayout } from './components/layout/AppLayout';
+import { LandingRedesignPage } from './pages/LandingRedesignPage';
+import { DemoPage } from './pages/DemoPage';
+import { AuthPage } from './pages/AuthPage';
+import { OnboardingClubPage } from './pages/OnboardingClubPage';
+import { JoinClubPage } from './pages/JoinClubPage';
+import { MobileAppShell } from './pages/MobileAppShell';
 
-// Admin views
-import { AdminDashboard } from './components/admin/AdminDashboard';
-import { AdminHorses } from './components/admin/AdminHorses';
-import { AdminStudents } from './components/admin/AdminStudents';
-import { AdminTeachers } from './components/admin/AdminTeachers';
-import { AdminLessons } from './components/admin/AdminLessons';
-import { AdminPayments } from './components/admin/AdminPayments';
-import { AdminWhatsAppReminders } from './components/admin/AdminWhatsAppReminders';
-import { AdminReports } from './components/admin/AdminReports';
-import { AdminSettings } from './components/admin/AdminSettings';
+const queryClient = new QueryClient({
+  defaultOptions: {
+    queries: {
+      staleTime: 1000 * 30,
+      retry: 1,
+    },
+  },
+});
 
-// Teacher views
-import { TeacherDashboard } from './components/teacher/TeacherDashboard';
-import { TeacherCalendar } from './components/teacher/TeacherCalendar';
-import { TeacherLessons } from './components/teacher/TeacherLessons';
-import { TeacherStudents } from './components/teacher/TeacherStudents';
-import { TeacherHorses } from './components/teacher/TeacherHorses';
+const ProtectedAppRoute: React.FC = () => {
+  const { user, activeClub, loading } = useAuth();
 
-// Student views
-import { StudentPortalView } from './components/student/StudentPortalView';
-
-// Modals
-import { NewHorseModal } from './components/modals/NewHorseModal';
-import { NewStudentModal } from './components/modals/NewStudentModal';
-import { NewTeacherModal } from './components/modals/NewTeacherModal';
-import { NewLessonModal } from './components/modals/NewLessonModal';
-import { NewPaymentModal } from './components/modals/NewPaymentModal';
-
-const MainNavigator: React.FC = () => {
-  const { currentView, userRole, activeAdminTab, activeTeacherTab } = useEqueli();
-
-  // Modal States
-  const [isNewHorseModalOpen, setIsNewHorseModalOpen] = useState(false);
-  const [isNewStudentModalOpen, setIsNewStudentModalOpen] = useState(false);
-  const [isNewTeacherModalOpen, setIsNewTeacherModalOpen] = useState(false);
-  const [isNewLessonModalOpen, setIsNewLessonModalOpen] = useState(false);
-  const [isNewPaymentModalOpen, setIsNewPaymentModalOpen] = useState(false);
-
-  // 1. Landing View
-  if (currentView === 'landing') {
+  if (loading) {
     return (
-      <ErrorBoundary fallbackTitle="Detalle al cargar la página pública">
-        <LandingPage />
-      </ErrorBoundary>
+      <div className="min-h-screen bg-[#FAF8F4] flex items-center justify-center text-sm font-semibold text-[#650D1B]">
+        Cargando Equeli...
+      </div>
     );
   }
 
-  // 2. Login View
-  if (currentView === 'login') {
-    return (
-      <ErrorBoundary fallbackTitle="Detalle al cargar el acceso">
-        <LoginModal />
-      </ErrorBoundary>
-    );
-  }
+  if (!user) return <Navigate to="/login" replace />;
+  if (!activeClub) return <Navigate to="/onboarding" replace />;
 
-  // 3. SaaS Application View (Admin, Teacher or Student Portal)
-  return (
-    <>
-      <AppLayout>
-        {userRole === 'admin' && (
-          <ErrorBoundary fallbackTitle="Detalle al cargar este módulo administrativo">
-            {activeAdminTab === 'dashboard' && <AdminDashboard />}
-            {activeAdminTab === 'horses' && <AdminHorses onOpenNewHorse={() => setIsNewHorseModalOpen(true)} />}
-            {activeAdminTab === 'students' && <AdminStudents onOpenNewStudent={() => setIsNewStudentModalOpen(true)} />}
-            {activeAdminTab === 'teachers' && <AdminTeachers onOpenNewTeacher={() => setIsNewTeacherModalOpen(true)} />}
-            {activeAdminTab === 'lessons' && <AdminLessons onOpenNewLesson={() => setIsNewLessonModalOpen(true)} />}
-            {activeAdminTab === 'payments' && <AdminPayments onOpenNewPayment={() => setIsNewPaymentModalOpen(true)} />}
-            {activeAdminTab === 'reports' && <AdminReports />}
-            {activeAdminTab === 'whatsapp' && <AdminWhatsAppReminders />}
-            {activeAdminTab === 'settings' && <AdminSettings />}
-            {/* Fallback if an obsolete tab name was selected */}
-            {!['dashboard', 'horses', 'students', 'teachers', 'lessons', 'payments', 'reports', 'whatsapp', 'settings'].includes(activeAdminTab) && (
-              <AdminDashboard />
-            )}
-          </ErrorBoundary>
-        )}
+  return <MobileAppShell />;
+};
 
-        {userRole === 'teacher' && (
-          <ErrorBoundary fallbackTitle="Detalle al cargar este módulo del profesor">
-            {activeTeacherTab === 'dashboard' && <TeacherDashboard />}
-            {activeTeacherTab === 'calendar' && <TeacherCalendar />}
-            {activeTeacherTab === 'lessons' && <TeacherLessons />}
-            {activeTeacherTab === 'students' && <TeacherStudents />}
-            {activeTeacherTab === 'horses' && <TeacherHorses />}
-            {/* Fallback if an obsolete tab name was selected */}
-            {!['dashboard', 'calendar', 'lessons', 'students', 'horses'].includes(activeTeacherTab) && (
-              <TeacherDashboard />
-            )}
-          </ErrorBoundary>
-        )}
-
-        {userRole === 'student' && (
-          <ErrorBoundary fallbackTitle="Detalle al cargar el portal del jinete">
-            <StudentPortalView />
-          </ErrorBoundary>
-        )}
-      </AppLayout>
-
-      {/* Global Modals */}
-      <NewHorseModal
-        isOpen={isNewHorseModalOpen}
-        onClose={() => setIsNewHorseModalOpen(false)}
-      />
-      <NewStudentModal
-        isOpen={isNewStudentModalOpen}
-        onClose={() => setIsNewStudentModalOpen(false)}
-      />
-      <NewTeacherModal
-        isOpen={isNewTeacherModalOpen}
-        onClose={() => setIsNewTeacherModalOpen(false)}
-      />
-      <NewLessonModal
-        isOpen={isNewLessonModalOpen}
-        onClose={() => setIsNewLessonModalOpen(false)}
-      />
-      <NewPaymentModal
-        isOpen={isNewPaymentModalOpen}
-        onClose={() => setIsNewPaymentModalOpen(false)}
-      />
-    </>
-  );
+const ProtectedOnboardingRoute: React.FC = () => {
+  const { user, activeClub, loading } = useAuth();
+  if (loading) return null;
+  if (!user) return <Navigate to="/login" replace />;
+  if (activeClub) return <Navigate to="/app" replace />;
+  return <OnboardingClubPage />;
 };
 
 export function App() {
   return (
-    <ErrorBoundary fallbackTitle="Error general en la plataforma Equeli">
-      <EqueliProvider>
-        <MainNavigator />
-      </EqueliProvider>
+    <ErrorBoundary fallbackTitle="Error general en Equeli">
+      <QueryClientProvider client={queryClient}>
+        <AuthProvider>
+          {!isSupabaseConfigured && (
+            <div className="bg-[#FFF5DF] border-b border-[#E9E0D5] text-[#400810] text-xs text-center py-2 px-4 font-semibold">
+              Entorno local sin Supabase: la web comercial (<code>/</code>) y la demo interactiva (<code>/demo</code>) funcionan sin registro.
+            </div>
+          )}
+          <BrowserRouter>
+            <Routes>
+              <Route path="/" element={<LandingRedesignPage />} />
+              <Route path="/demo" element={<DemoPage />} />
+              <Route path="/login" element={<AuthPage initialMode="login" />} />
+              <Route path="/registro" element={<AuthPage initialMode="register" />} />
+              <Route path="/auth" element={<Navigate to="/login" replace />} />
+              <Route path="/join/:token" element={<JoinClubPage />} />
+              <Route path="/onboarding" element={<ProtectedOnboardingRoute />} />
+              <Route path="/app/*" element={<ProtectedAppRoute />} />
+              <Route path="*" element={<Navigate to="/" replace />} />
+            </Routes>
+          </BrowserRouter>
+        </AuthProvider>
+      </QueryClientProvider>
     </ErrorBoundary>
   );
 }
