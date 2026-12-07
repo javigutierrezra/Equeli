@@ -4,14 +4,15 @@
   --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-serif: 'Playfair Display', Georgia, Cambria, serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  --color-equeli-burgundy: #650D1B;
+  --color-equeli-burgundy-dark: #400810;
+  --color-equeli-ivory: #FFF5DF;
+  --color-equeli-canvas: #FAF8F4;
+  --color-equeli-beige: #E9E0D5;
+  --color-equeli-ink: #252020;
 }
 
 @layer base {
-  :root {
-    --background: 40 33% 97%;
-    --foreground: 25 50% 12%;
-  }
-
   html {
     scroll-behavior: smooth;
   }
@@ -20,8 +21,8 @@
     margin: 0;
     padding: 0;
     font-family: var(--font-sans);
-    background-color: #faf8f5;
-    color: #1a120b;
+    background-color: #FAF8F4;
+    color: #252020;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
   }
@@ -37,35 +38,17 @@
   font-family: var(--font-serif);
 }
 
-.font-sans-ui {
-  font-family: var(--font-sans);
-}
-
-/* Luxury equestrian subtle textures */
-.equeli-glass {
-  background: rgba(250, 248, 245, 0.85);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-}
-
-.equeli-glass-dark {
-  background: rgba(11, 40, 24, 0.92);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-}
-
-/* Custom scrollbar in warm equestrian tones */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #f0ebe1;
+  background: #FAF8F4;
 }
 ::-webkit-scrollbar-thumb {
-  background: #cbba9f;
+  background: #E9E0D5;
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #a89475;
+  background: #650D1B;
 }
