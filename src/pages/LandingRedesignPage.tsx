@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { EqueliLogo } from '../components/common/EqueliLogo';
+import { COMMERCIAL_PLANS, IVA_DISCLOSURE, PILOT_TRIAL_DAYS } from '../config/pricingPlans';
+import { formatCLP } from '../lib/format';
 import {
   Menu,
   X,
@@ -409,41 +411,137 @@ export const LandingRedesignPage: React.FC = () => {
         </div>
       </section>
 
-      {/* Planes / Programa Piloto */}
+      {/* Planes y Precios */}
       <section id="planes" className="py-16 px-4 sm:px-6 bg-white border-y border-[#E9E0D5]">
         <div className="max-w-7xl mx-auto space-y-10">
-          <div className="max-w-2xl space-y-2">
-            <span className="text-xs font-bold uppercase tracking-wider text-[#650D1B]">Planes y Programa Piloto</span>
+          <div className="max-w-3xl space-y-3">
+            <span className="text-xs font-bold uppercase tracking-wider text-[#650D1B]">
+              Planes y precios en CLP
+            </span>
             <h2 className="font-serif-heading text-3xl sm:text-4xl font-bold text-[#252020]">
-              Diseñado para crecer junto a tu escuela
+              Planes claros para profesores y centros ecuestres
             </h2>
-            <p className="text-sm text-[#252020]/75">
-              Los alumnos utilizan Equeli gratuitamente. Actualmente estamos invitando a centros ecuestres y profesores a nuestro programa piloto.
+            <p className="text-sm sm:text-base text-[#252020]/75 leading-relaxed">
+              Los alumnos y apoderados utilizan Equeli <strong>gratuitamente</strong>. Comienza con{' '}
+              <strong>{PILOT_TRIAL_DAYS} días de prueba gratuita</strong> para profesores y centros ecuestres, sin tarjeta de crédito y sin renovación automática durante el periodo piloto.
             </p>
+            <div className="flex flex-wrap gap-3 pt-1">
+              <Link
+                to="/registro"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-2xl bg-[#650D1B] hover:bg-[#400810] text-[#FFF5DF] text-xs font-bold transition"
+              >
+                Comenzar prueba gratuita <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+              <Link
+                to="/demo"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-2xl bg-[#FAF8F4] border border-[#E9E0D5] hover:border-[#650D1B]/40 text-[#252020] text-xs font-bold transition"
+              >
+                Probar demo gratis
+              </Link>
+            </div>
           </div>
 
-          <div className="grid md:grid-cols-3 gap-6">
-            {[
-              { name: 'Profesor independiente', desc: 'Para profesores que gestionan sus propios alumnos sin otros trabajadores.', tag: 'Programa Piloto' },
-              { name: 'Escuela ecuestre', desc: 'Para escuelas activas con varios alumnos, planes mensuales y caballos propios.', tag: 'Programa Piloto' },
-              { name: 'Centro ecuestre', desc: 'Para clubes con múltiples profesores, pistas y administración centralizada.', tag: 'Programa Piloto' },
-            ].map((plan) => (
-              <div key={plan.name} className="bg-[#FAF8F4] border border-[#E9E0D5] rounded-3xl p-6 flex flex-col justify-between space-y-6">
-                <div className="space-y-3">
-                  <span className="inline-block px-3 py-1 rounded-full bg-[#FFF5DF] border border-[#E9E0D5] text-[11px] font-bold text-[#650D1B]">
-                    {plan.tag}
-                  </span>
-                  <h3 className="font-serif-heading text-2xl font-bold text-[#252020]">{plan.name}</h3>
-                  <p className="text-sm text-[#252020]/75">{plan.desc}</p>
-                </div>
-                <Link
-                  to="/registro"
-                  className="inline-flex items-center justify-center gap-2 py-3 rounded-2xl bg-[#650D1B] hover:bg-[#400810] text-[#FFF5DF] text-xs font-bold transition"
+          <div className="grid md:grid-cols-3 gap-6 items-stretch">
+            {COMMERCIAL_PLANS.map((plan) => {
+              const isHighlighted = Boolean(plan.highlighted);
+              return (
+                <div
+                  key={plan.id}
+                  className={`rounded-3xl p-6 sm:p-7 flex flex-col justify-between space-y-6 border transition ${
+                    isHighlighted
+                      ? 'bg-[#FFF5DF] border-[#650D1B] shadow-sm'
+                      : 'bg-[#FAF8F4] border-[#E9E0D5]'
+                  }`}
                 >
-                  Solicitar acceso piloto <ArrowRight className="w-3.5 h-3.5" />
-                </Link>
-              </div>
-            ))}
+                  <div className="space-y-5">
+                    <div className="space-y-2">
+                      <div className="flex items-center justify-between gap-2">
+                        <h3 className="font-serif-heading text-2xl font-bold text-[#252020]">
+                          {plan.name}
+                        </h3>
+                        {isHighlighted && (
+                          <span className="px-2.5 py-1 rounded-full bg-[#650D1B] text-[#FFF5DF] text-[10px] font-bold uppercase tracking-wider">
+                            Recomendado
+                          </span>
+                        )}
+                      </div>
+                      <p className="text-xs text-[#252020]/75 leading-relaxed">{plan.subtitle}</p>
+                    </div>
+
+                    <div className="pt-2 border-t border-[#E9E0D5]">
+                      <div className="flex items-baseline gap-1.5">
+                        <span className="font-serif-heading text-3xl sm:text-4xl font-bold text-[#650D1B]">
+                          {formatCLP(plan.priceCLP)}
+                        </span>
+                        <span className="text-xs font-semibold text-[#252020]/70">CLP / mes</span>
+                      </div>
+                      <div className="text-[11px] font-semibold text-[#650D1B] mt-1">
+                        {PILOT_TRIAL_DAYS} días de prueba gratuita · Sin tarjeta
+                      </div>
+                    </div>
+
+                    {/* Límites */}
+                    <div className="grid grid-cols-1 gap-1.5 p-3.5 rounded-2xl bg-white border border-[#E9E0D5] text-xs font-semibold text-[#252020]">
+                      <div>• {plan.limits.students}</div>
+                      <div>• {plan.limits.teachers}</div>
+                      <div>• {plan.limits.horses}</div>
+                    </div>
+
+                    {/* Funcionalidades incluidas */}
+                    <div className="space-y-2">
+                      <div className="text-[11px] font-bold uppercase tracking-wider text-[#252020]/60">
+                        Incluye
+                      </div>
+                      <ul className="space-y-2 text-xs text-[#252020]/85">
+                        {plan.includedFeatures.map((feat) => (
+                          <li key={feat} className="flex items-start gap-2">
+                            <CheckCircle2 className="w-3.5 h-3.5 text-[#650D1B] shrink-0 mt-0.5" />
+                            <span>{feat}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    {/* Funcionalidades futuras */}
+                    {plan.upcomingFeatures && plan.upcomingFeatures.length > 0 && (
+                      <div className="space-y-1.5 pt-2 border-t border-[#E9E0D5]">
+                        <div className="text-[10px] font-bold uppercase tracking-wider text-[#650D1B]">
+                          Próximamente
+                        </div>
+                        <ul className="space-y-1 text-[11px] text-[#252020]/70">
+                          {plan.upcomingFeatures.map((u) => (
+                            <li key={u}>• {u}</li>
+                          ))}
+                        </ul>
+                      </div>
+                    )}
+                  </div>
+
+                  <div className="space-y-2 pt-2">
+                    <Link
+                      to="/registro"
+                      className={`w-full inline-flex items-center justify-center gap-2 py-3 rounded-2xl text-xs font-bold transition ${
+                        isHighlighted
+                          ? 'bg-[#650D1B] hover:bg-[#400810] text-[#FFF5DF]'
+                          : 'bg-[#650D1B] hover:bg-[#400810] text-[#FFF5DF]'
+                      }`}
+                    >
+                      Comenzar prueba gratuita <ArrowRight className="w-3.5 h-3.5" />
+                    </Link>
+                    <Link
+                      to="/demo"
+                      className="w-full inline-flex items-center justify-center py-2.5 rounded-2xl bg-white border border-[#E9E0D5] hover:border-[#650D1B]/40 text-[#252020] text-xs font-semibold transition"
+                    >
+                      Probar demo gratis
+                    </Link>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+
+          <div className="p-4 rounded-2xl bg-[#FAF8F4] border border-[#E9E0D5] text-xs text-[#252020]/75 leading-relaxed">
+            <strong>Nota sobre precios e IVA:</strong> {IVA_DISCLOSURE}
           </div>
         </div>
       </section>
