@@ -1,10 +1,16 @@
-import React from 'react';
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import React, { useEffect } from 'react';
+import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { isSupabaseConfigured } from './lib/supabase';
 import { ErrorBoundary } from './components/common/ErrorBoundary';
-import { LandingRedesignPage } from './pages/LandingRedesignPage';
+import { HomePage } from './pages/HomePage';
+import { FeaturesPage } from './pages/FeaturesPage';
+import { TeachersPage } from './pages/TeachersPage';
+import { StudentsPage } from './pages/StudentsPage';
+import { PricingPage } from './pages/PricingPage';
+import { ContactPage } from './pages/ContactPage';
+import { FaqPage } from './pages/FaqPage';
 import { DemoPage } from './pages/DemoPage';
 import { AuthPage } from './pages/AuthPage';
 import { OnboardingClubPage } from './pages/OnboardingClubPage';
@@ -19,6 +25,14 @@ const queryClient = new QueryClient({
     },
   },
 });
+
+const ScrollToTop: React.FC = () => {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
+  return null;
+};
 
 const ProtectedAppRoute: React.FC = () => {
   const { user, activeClub, loading } = useAuth();
@@ -52,12 +66,19 @@ export function App() {
         <AuthProvider>
           {!isSupabaseConfigured && (
             <div className="bg-[#FFF5DF] border-b border-[#E9E0D5] text-[#400810] text-xs text-center py-2 px-4 font-semibold">
-              Entorno local sin Supabase: la web comercial (<code>/</code>) y la demo interactiva (<code>/demo</code>) funcionan sin registro.
+              Entorno local sin Supabase: la web comercial y la demo interactiva (<code>/demo</code>) funcionan sin registro.
             </div>
           )}
           <BrowserRouter>
+            <ScrollToTop />
             <Routes>
-              <Route path="/" element={<LandingRedesignPage />} />
+              <Route path="/" element={<HomePage />} />
+              <Route path="/funcionalidades" element={<FeaturesPage />} />
+              <Route path="/profesores" element={<TeachersPage />} />
+              <Route path="/alumnos" element={<StudentsPage />} />
+              <Route path="/precios" element={<PricingPage />} />
+              <Route path="/contacto" element={<ContactPage />} />
+              <Route path="/preguntas-frecuentes" element={<FaqPage />} />
               <Route path="/demo" element={<DemoPage />} />
               <Route path="/login" element={<AuthPage initialMode="login" />} />
               <Route path="/registro" element={<AuthPage initialMode="register" />} />
