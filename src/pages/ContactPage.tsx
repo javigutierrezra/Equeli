@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { MarketingLayout } from '../components/marketing/MarketingLayout';
-import { Mail, Instagram, CheckCircle2 } from 'lucide-react';
+import { Mail, AtSign, CheckCircle2 } from 'lucide-react';
 
 export const ContactPage: React.FC = () => {
   const [name, setName] = useState('');
@@ -37,7 +37,7 @@ export const ContactPage: React.FC = () => {
                 rel="noreferrer"
                 className="flex items-center gap-2.5 font-semibold text-[#650D1B] hover:underline"
               >
-                <Instagram className="w-4 h-4" /> @equeli.app
+                <AtSign className="w-4 h-4" /> @equeli.app
               </a>
             </div>
           </div>
